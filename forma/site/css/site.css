@@ -171,6 +171,32 @@ a { color: var(--brand-accent); }
   gap: 16px;
 }
 
+.top-start {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.langs {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.langs a {
+  color: var(--brand-muted);
+  text-decoration: none;
+}
+
+.langs a:hover,
+.langs a[aria-current="page"] {
+  color: var(--brand-text);
+}
+
 .logo {
   font-family: var(--brand-font-heading);
   font-size: 24px;
@@ -194,8 +220,8 @@ a { color: var(--brand-accent); }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(20px, 4vw, 56px);
   align-items: center;
 }
 
@@ -251,8 +277,41 @@ a { color: var(--brand-accent); }
   background: var(--brand-accent-soft);
 }
 
-.hero-media { display: flex; justify-content: center; }
-.hero-media .media,
+.hero-media {
+  display: flex;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.hero-phone {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  flex: none;
+}
+
+.hero-phone-plate {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* glass is 9:16 — video fills the screen edge to edge */
+.hero-phone-screen {
+  position: absolute;
+  left: 9.5238%;
+  top: 5.8605%;
+  width: 81.1111%;
+  height: 84.4651%;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: 12.133% / 6.828%;
+  background: #f7f2ea;
+}
+
+.hero-media .media:not(.hero-phone-screen),
 .hero-media .fc { width: min(340px, 100%); }
 
 .case {
@@ -467,8 +526,9 @@ footer a:hover { color: var(--brand-text); }
 
 @media (max-width: 760px) {
   .hero, .case, .about { grid-template-columns: 1fr; }
-  .hero-media { order: -1; }
-  .hero-media .media,
+  .hero-media { order: -1; justify-content: center; }
+  .hero-phone { width: min(320px, 82%); }
+  .hero-media .media:not(.hero-phone-screen),
   .hero-media .fc { width: min(260px, 70%); }
   .trust { grid-template-columns: 1fr 1fr; }
   .trust div:nth-child(3) { border-left: 0; padding-left: 0; }

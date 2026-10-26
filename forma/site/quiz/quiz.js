@@ -8,7 +8,10 @@
     sitekey: script.getAttribute("data-turnstile-sitekey") || "",
     whatsapp: (script.getAttribute("data-whatsapp") || "").replace(/\D/g, ""),
     privacy: script.getAttribute("data-privacy-url") || "/privacidad",
-    contentUrl: new URL("quiz-content.es.json", script.src).href,
+    contentUrl: new URL(
+      script.getAttribute("data-content") || "quiz-content.es.json",
+      script.src,
+    ).href,
     configUrl: new URL("config.json", script.src).href,
   };
 
@@ -635,11 +638,13 @@
   }
 
   function formatDeadline(fromMs) {
+    const d = (content && content.deadline) || {};
+    const locale = d.locale || "es-AR";
     const tz = "America/Argentina/Buenos_Aires";
     const start = new Date(fromMs);
     const end = new Date(fromMs + 24 * 60 * 60 * 1000);
     const timeParts = {};
-    for (const part of new Intl.DateTimeFormat("es-AR", {
+    for (const part of new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       hour: "2-digit",
       minute: "2-digit",
@@ -650,15 +655,21 @@
     const time = `${timeParts.hour}:${timeParts.minute}`;
     const startDay = ymdInTz(start, tz);
     const endDay = ymdInTz(end, tz);
-    if (endDay === startDay) return `hoy a las ${time}`;
-    if (endDay === nextCalendarDay(startDay)) return `mañana a las ${time}`;
-    const weekday = new Intl.DateTimeFormat("es-AR", {
+    if (endDay === startDay) {
+      return String(d.today || "hoy a las {time}").replace("{time}", time);
+    }
+    if (endDay === nextCalendarDay(startDay)) {
+      return String(d.tomorrow || "mañana a las {time}").replace("{time}", time);
+    }
+    const weekday = new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       weekday: "long",
     })
       .format(end)
       .toLowerCase();
-    return `el ${weekday} a las ${time}`;
+    return String(d.weekday || "el {weekday} a las {time}")
+      .replace("{weekday}", weekday)
+      .replace("{time}", time);
   }
 
   function mountTurnstile(box) {
@@ -761,7 +772,7 @@
       contact: state.contact.trim(),
       instagram: state.instagram.trim(),
       preselected_question: state.preselected || "",
-      lang: "es",
+      lang: (content && content.lang) || "es",
       event_id: eventId,
       turnstile_token: turnstileToken(),
       website: state.website,
