@@ -1,5 +1,11 @@
 {
   "lang": "es",
+  "deadline": {
+    "locale": "es-AR",
+    "today": "hoy a las {time}",
+    "tomorrow": "mañana a las {time}",
+    "weekday": "el {weekday} a las {time}"
+  },
   "header": {
     "step": "Paso {n} de 5",
     "reminder": "Análisis en 24 horas",

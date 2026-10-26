@@ -1,0 +1,112 @@
+{
+  "lang": "ru",
+  "deadline": {
+    "locale": "ru-RU",
+    "today": "сегодня в {time}",
+    "tomorrow": "завтра в {time}",
+    "weekday": "в {weekday} в {time}"
+  },
+  "header": {
+    "step": "Шаг {n} из 5",
+    "reminder": "разбор за 24 часа",
+    "back": "Назад",
+    "close": "Закрыть"
+  },
+  "questions": {
+    "procedures": {
+      "title": "Какие услуги вы делаете?",
+      "hint": "Можно несколько",
+      "next": "Дальше",
+      "options": [
+        { "id": "botox", "label": "Ботокс" },
+        { "id": "fillers", "label": "Филлеры" },
+        { "id": "threads", "label": "Нити" },
+        { "id": "laser", "label": "Лазер" },
+        { "id": "device", "label": "Аппаратные (HIFU, RF)" },
+        { "id": "epil", "label": "Лазерная эпиляция" },
+        { "id": "peel", "label": "Чистка и пилинги" }
+      ]
+    },
+    "main_question": {
+      "title": "Что клиентки чаще всего спрашивают в директ?",
+      "options": [
+        { "id": "price", "label": "Сколько стоит?" },
+        { "id": "pain", "label": "Больно ли?" },
+        { "id": "duration", "label": "Сколько держится?" },
+        { "id": "visible", "label": "Будет ли заметно?" }
+      ]
+    },
+    "rooms": {
+      "title": "Сколько у вас кабинетов?",
+      "options": [
+        { "id": "1", "label": "1" },
+        { "id": "2-3", "label": "2–3" },
+        { "id": "3+", "label": "Больше 3" },
+        { "id": "branches", "label": "Несколько филиалов" }
+      ]
+    },
+    "brand_style": {
+      "title": "Есть ли у клиники фирменный стиль?",
+      "options": [
+        { "id": "pdf", "label": "Да, есть в PDF" },
+        { "id": "logo", "label": "Есть логотип и цвета" },
+        { "id": "update", "label": "Хотим обновить" },
+        { "id": "none", "label": "Пока не думали" }
+      ]
+    },
+    "contact": {
+      "title": "Куда прислать разбор?",
+      "channels": [
+        { "id": "whatsapp", "label": "WhatsApp", "placeholder": "+7 999 123-45-67", "fieldLabel": "Ваш номер WhatsApp" },
+        { "id": "telegram", "label": "Telegram", "placeholder": "@имя или номер", "fieldLabel": "Ваш Telegram" },
+        { "id": "email", "label": "E-mail", "placeholder": "name@clinic.ru", "fieldLabel": "Ваш e-mail" }
+      ],
+      "instagramLabel": "Instagram клиники",
+      "instagramPlaceholder": "@вашаклиника",
+      "instagramHint": "Можно прислать позже в WhatsApp",
+      "submit": "Получить разбор Instagram за 24 часа",
+      "sending": "Отправляем…",
+      "privacy": "Нажимая кнопку, вы соглашаетесь с {link}.",
+      "privacyLinkText": "политикой конфиденциальности"
+    }
+  },
+  "errors": {
+    "procedures": "Выберите хотя бы одну услугу.",
+    "choice": "Выберите вариант, чтобы продолжить.",
+    "channel": "Выберите, куда прислать разбор.",
+    "whatsapp": "Проверьте номер: он нужен, чтобы прислать разбор.",
+    "telegram": "Проверьте имя пользователя или номер в Telegram.",
+    "email": "Проверьте e-mail.",
+    "instagram": "Проверьте имя в Instagram. Можно буквы, цифры, точки и подчёркивания.",
+    "turnstile": "Не получилось подтвердить отправку. Обновите страницу и попробуйте ещё раз.",
+    "network": "Не получилось отправить форму. Попробуйте ещё раз или напишите в WhatsApp.",
+    "networkButton": "Написать в WhatsApp"
+  },
+  "channels": {
+    "whatsapp": "в WhatsApp",
+    "telegram": "в Telegram",
+    "email": "на почту"
+  },
+  "thanks": {
+    "review": {
+      "title": "Разбор придёт {channel} до {deadline}",
+      "by": "Готовит {director}, режиссёр студии.",
+      "tocTitle": "Что будет внутри",
+      "toc1": "Почему вопрос «{question}» останавливает ваших клиенток",
+      "toc2": "Как это выглядит в {instagram} сейчас",
+      "toc2NoIg": "Как это выглядит в вашем Instagram сейчас",
+      "toc3": "Видео для ваших {n} услуг и варианты с ценами",
+      "toc3One": "Видео для вашей услуги и варианты с ценами",
+      "tocLocked": "откроется в разборе",
+      "statusNote": "Когда откроем ваш Instagram, напишем {channel}.",
+      "noInstagram": "Пришлите Instagram клиники в WhatsApp — без него разбор не начать.",
+      "noInstagramButton": "Отправить в WhatsApp"
+    },
+    "call": {
+      "title": "Напишем {channel} до {deadline}",
+      "text": "Для клиники такого размера предлагаем короткий созвон: подберём видео для всех услуг и филиалов."
+    },
+    "exampleCaption": "Так выглядит видео для клиники в Палермо",
+    "contactLine": "Если есть вопросы — напишите в WhatsApp."
+  }
+}
