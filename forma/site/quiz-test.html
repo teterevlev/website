@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Forma — prueba</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/quiz/quiz.css">
+  <style>
+    :root {
+      --brand-bg: #F7F3EF;
+      --brand-surface: #FFFFFF;
+      --brand-text: #3A2A24;
+      --brand-muted: #8C8178;
+      --brand-accent: #8A5A44;
+      --brand-accent-text: #F7F3EF;
+      --brand-accent-soft: #EBDCD2;
+      --brand-line: #E7DED6;
+      --brand-danger: #A3402E;
+      --brand-font: "Inter", -apple-system, "Segoe UI", sans-serif;
+      --brand-font-heading: "Cormorant Garamond", "Times New Roman", serif;
+      --brand-radius: 14px;
+    }
+    body {
+      margin: 0;
+      font-family: var(--brand-font);
+      background: var(--brand-bg);
+      color: var(--brand-text);
+      padding: 2rem 1.25rem;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 {
+      font-family: var(--brand-font-heading);
+      font-weight: 600;
+      font-size: 2rem;
+    }
+    p { color: var(--brand-muted); line-height: 1.45; }
+    .row { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    button {
+      min-height: 3rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--brand-line);
+      border-radius: var(--brand-radius);
+      background: var(--brand-surface);
+      color: var(--brand-text);
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Forma</h1>
+    <p>Página de prueba del cuestionario. No indexar.</p>
+    <div class="row">
+      <button type="button" data-quiz-open>Abrir cuestionario</button>
+      <button type="button" data-quiz-open data-question="price">Quiero un video así</button>
+      <button type="button" data-quiz-open data-question="visible">Abrir con pregunta preseleccionada</button>
+    </div>
+  </main>
+  <script src="/quiz/quiz.js" defer
+          data-api="/api"
+          data-turnstile-sitekey="1x00000000000000000000AA"
+          data-whatsapp="5491155550000"
+          data-privacy-url="/privacidad"></script>
+</body>
+</html>

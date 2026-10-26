@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /quiz-test
+Disallow: /quiz-test.html
