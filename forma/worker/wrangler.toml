@@ -1,0 +1,32 @@
+name = "forma-quiz"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+# При Git-деплое в Cloudflare: Project name = forma-quiz, Path = forma/worker
+# Маршрут на боевом домене: <домен>/api/*
+
+[assets]
+directory = "../site"
+binding = "ASSETS"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "forma-leads"
+database_id = "c7ef50b9-3f4c-4b77-b5d4-9939f3fdd93b"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+SHEET_ID = ""
+SHEET_TAB = "Заявки"
+META_PIXEL_ID = ""
+META_API_VERSION = "v26.0"
+META_TEST_EVENT_CODE = ""
+# Тот же чат, что у maket / revlev-feedback (там секрет TELEGRAM_USER_ID)
+TELEGRAM_CHAT_ID = ""
+ALLOWED_ORIGINS = "http://localhost:8787,http://127.0.0.1:8787,http://localhost:5500,http://127.0.0.1:5500"
+TIMEZONE = "America/Argentina/Buenos_Aires"

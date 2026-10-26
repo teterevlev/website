@@ -1,0 +1,106 @@
+{
+  "lang": "es",
+  "header": {
+    "step": "Paso {n} de 5",
+    "reminder": "Análisis en 24 horas",
+    "back": "Atrás",
+    "close": "Cerrar"
+  },
+  "questions": {
+    "procedures": {
+      "title": "Qué tratamientos hacen en tu clínica?",
+      "hint": "Podés elegir varios",
+      "next": "Siguiente",
+      "options": [
+        { "id": "botox", "label": "Bótox" },
+        { "id": "fillers", "label": "Rellenos" },
+        { "id": "threads", "label": "Hilos tensores" },
+        { "id": "laser", "label": "Láser" },
+        { "id": "device", "label": "Aparatología (HIFU, RF)" },
+        { "id": "epil", "label": "Depilación láser" },
+        { "id": "peel", "label": "Limpieza y peelings" }
+      ]
+    },
+    "main_question": {
+      "title": "Qué es lo que más te preguntan las clientas por mensaje?",
+      "options": [
+        { "id": "price", "label": "Cuánto sale?" },
+        { "id": "pain", "label": "Duele?" },
+        { "id": "duration", "label": "Cuánto dura?" },
+        { "id": "visible", "label": "Se nota?" }
+      ]
+    },
+    "rooms": {
+      "title": "Cuántos consultorios tienen?",
+      "options": [
+        { "id": "1", "label": "1" },
+        { "id": "2-3", "label": "2 o 3" },
+        { "id": "3+", "label": "Más de 3" },
+        { "id": "branches", "label": "Varias sedes" }
+      ]
+    },
+    "brand_style": {
+      "title": "Tu clínica tiene identidad visual?",
+      "options": [
+        { "id": "pdf", "label": "Sí, tenemos un manual en PDF" },
+        { "id": "logo", "label": "Tenemos logo y colores" },
+        { "id": "update", "label": "Queremos renovarla" },
+        { "id": "none", "label": "Todavía no lo pensamos" }
+      ]
+    },
+    "contact": {
+      "title": "Dónde te enviamos el análisis?",
+      "channels": [
+        { "id": "whatsapp", "label": "WhatsApp", "placeholder": "+54 9 11 1234-5678", "fieldLabel": "Tu número de WhatsApp" },
+        { "id": "telegram", "label": "Telegram", "placeholder": "@usuario o número", "fieldLabel": "Tu usuario o número de Telegram" },
+        { "id": "email", "label": "E-mail", "placeholder": "nombre@clinica.com", "fieldLabel": "Tu e-mail" }
+      ],
+      "instagramLabel": "Instagram de la clínica",
+      "instagramPlaceholder": "@tuclinica",
+      "instagramHint": "Si preferís, nos lo pasás después por WhatsApp",
+      "submit": "Recibir el análisis de mi Instagram en 24 horas",
+      "sending": "Enviando…",
+      "privacy": "Al enviar, aceptás nuestra {link}.",
+      "privacyLinkText": "política de privacidad"
+    }
+  },
+  "errors": {
+    "procedures": "Elegí al menos un tratamiento.",
+    "choice": "Elegí una opción para seguir.",
+    "channel": "Elegí dónde te enviamos el análisis.",
+    "whatsapp": "Revisá el número: lo necesitamos para enviarte el análisis.",
+    "telegram": "Revisá el usuario o el número de Telegram.",
+    "email": "Revisá el e-mail.",
+    "instagram": "Revisá el usuario de Instagram. Puede tener letras, números, puntos y guiones bajos.",
+    "turnstile": "No pudimos verificar el envío. Recargá la página y probá de nuevo.",
+    "network": "No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.",
+    "networkButton": "Escribir por WhatsApp"
+  },
+  "channels": {
+    "whatsapp": "por WhatsApp",
+    "telegram": "por Telegram",
+    "email": "por e-mail"
+  },
+  "thanks": {
+    "review": {
+      "title": "El análisis te llega {channel} antes de {deadline}",
+      "by": "Lo prepara {director}, director del estudio.",
+      "tocTitle": "Qué vas a encontrar",
+      "toc1": "Por qué la pregunta {question} frena a tus clientas",
+      "toc2": "Cómo se ve hoy en {instagram}",
+      "toc2NoIg": "Cómo se ve hoy en tu Instagram",
+      "toc3": "Videos para tus {n} servicios y opciones con precios",
+      "toc3One": "Video para tu servicio y opciones con precios",
+      "tocLocked": "se abre en el análisis",
+      "statusNote": "Cuando abramos tu Instagram, te avisamos {channel}.",
+      "noInstagram": "Mandanos el Instagram de la clínica por WhatsApp: sin él no podemos empezar el análisis.",
+      "noInstagramButton": "Enviar por WhatsApp"
+    },
+    "call": {
+      "title": "Te escribimos {channel} antes de {deadline}",
+      "text": "Para una clínica de tu tamaño proponemos una llamada corta: armamos juntos los videos para todos los servicios y sedes."
+    },
+    "exampleCaption": "Así se ve un video para una clínica en Palermo",
+    "contactLine": "Alguna duda? Escribinos por WhatsApp."
+  }
+}

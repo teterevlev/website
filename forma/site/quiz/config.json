@@ -1,0 +1,9 @@
+{
+  "studioWhatsapp": "5491100000000",
+  "director": { "name": "", "photo": "/media/director.webp" },
+  "examples": {
+    "price":    { "video": "/media/v-price-01.mp4",    "poster": "/media/v-price-01.webp" },
+    "pain":     { "video": "/media/v-pain-01.mp4",     "poster": "/media/v-pain-01.webp" },
+    "duration": { "video": "/media/v-dura-01.mp4",     "poster": "/media/v-dura-01.webp" }
+  }
+}

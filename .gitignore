@@ -1,4 +1,22 @@
 .DS_Store
+.env
+.env.*
+!.env.example
+
+# Wrangler / service credentials
+.dev.vars
+**/.dev.vars
+**/.dev.vars.*
+!**/.dev.vars.example
+*credentials*.json
+*service-account*.json
+*.pem
+
+# Assignments and Cursor briefs
+.cursor/
+forma/kviz-docs/
+forma/Лендинг для клиник.html
+motion/svyazka-motion-premium.md
 
 # Private reference docs (do not publish)
 Научные тексты для GEO и E-E-A-T руководство.md
