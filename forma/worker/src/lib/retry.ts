@@ -44,5 +44,5 @@ function publicOrigin(env: Env): string {
     .split(",")
     .map((s) => s.trim())
     .find((s) => s.startsWith("https://"));
-  return found || "https://forma.invalid";
+  return found || "https://forma.revlev.org";
 }

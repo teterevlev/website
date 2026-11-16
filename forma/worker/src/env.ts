@@ -7,15 +7,14 @@ export interface Env {
   META_PIXEL_ID: string;
   META_API_VERSION: string;
   META_TEST_EVENT_CODE: string;
-  TELEGRAM_CHAT_ID: string;
   ALLOWED_ORIGINS: string;
   TIMEZONE: string;
+  FEEDBACK_URL: string;
 
   GOOGLE_SA_EMAIL?: string;
   GOOGLE_SA_PRIVATE_KEY?: string;
   META_CAPI_TOKEN?: string;
   TURNSTILE_SECRET?: string;
-  TELEGRAM_BOT_TOKEN?: string;
 }
 
 export type Lead = {

@@ -3,7 +3,12 @@ main = "src/index.ts"
 compatibility_date = "2026-10-01"
 
 # При Git-деплое в Cloudflare: Project name = forma-quiz, Path = forma/worker
-# Маршрут на боевом домене: <домен>/api/*
+account_id = "4b0f2b92198a0827c23fd5b70eb75e85"
+workers_dev = true
+
+[[routes]]
+pattern = "forma.revlev.org"
+custom_domain = true
 
 [assets]
 directory = "../site"
@@ -26,7 +31,6 @@ SHEET_TAB = "Заявки"
 META_PIXEL_ID = ""
 META_API_VERSION = "v26.0"
 META_TEST_EVENT_CODE = ""
-# Тот же чат, что у maket / revlev-feedback (там секрет TELEGRAM_USER_ID)
-TELEGRAM_CHAT_ID = ""
-ALLOWED_ORIGINS = "http://localhost:8787,http://127.0.0.1:8787,http://localhost:5500,http://127.0.0.1:5500"
+ALLOWED_ORIGINS = "https://forma.revlev.org,http://localhost:8787,http://127.0.0.1:8787,http://localhost:5500,http://127.0.0.1:5500"
 TIMEZONE = "America/Argentina/Buenos_Aires"
+FEEDBACK_URL = "https://revlev-feedback.oteterevlev.workers.dev/"
