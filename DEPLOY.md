@@ -9,6 +9,7 @@
 | `pcb/` | `pcb.revlev.org` |
 | `research/` | `research.revlev.org` (Cloudflare Pages, Hugo; см. `research/README.md`) |
 | `motion/` | `motion.revlev.org` (Cloudflare Pages, статика) |
+| `ssk/` *(устарело как хостинг)* | см. Worker **`ssk-light`** → `ssk.revlev.org` ниже |
 | `feedback/` | Cloudflare Worker → Telegram |
 
 ### 301: `maket.revlev.org` → `model.revlev.org` (не удалять)
@@ -55,6 +56,25 @@ Pages project: **`motion`** (`motion-85y.pages.dev`). Domain: **`motion.revlev.o
 | Production branch | `main` |
 
 Одностраничник-портфолио анимаций: видео + интерактивные демо.
+
+### SSK (мок API подсветки Строгино → Worker)
+
+Канонический хост: **`ssk.revlev.org`**.  
+Worker: **`ssk-light`** (Durable Object `LightHub`). Custom domain на Worker; старый Pages project `ssk` + CNAME на `ssk-6yu.pages.dev` **сняты** (папка `ssk/` в этом репо — архив/черновик Functions, на прод не деплоить).
+
+Исходник Worker: репозиторий android → `ssk/cloudflare/ssk-light/`  
+(`npx wrangler@4 deploy` из этой папки).
+
+| Путь | Назначение |
+|------|------------|
+| `POST /clear` `/set` `/rand` | как Мытищи; `/set` — JSON `["1.5.3"]`, ответ `ok`, CORS `*` |
+| `GET /` | краткая справка |
+| `GET /monitor` | live-лог команд в браузере (другое устройство / другая сеть) |
+| `GET /events` | SSE-поток |
+| `GET /log` | JSON последних ~100 событий |
+
+Лог: кольцо на 100 записей в Durable Object; `POST /clear` **не** очищает монитор (это команда подсветки).  
+Клиент (мок/приложение) бьёт на `https://ssk.revlev.org`.
 
 ## VPS (`ru` → `.ru`)
 

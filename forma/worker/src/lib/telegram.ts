@@ -11,46 +11,79 @@ import {
 } from "./labels";
 import { formatDeadline } from "./time";
 
+const DEFAULT_FEEDBACK = "https://revlev-feedback.oteterevlev.workers.dev/";
+const FALLBACK_ORIGIN = "https://revlev.ru";
+
 export function telegramConfigured(env: Env): boolean {
-  return Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+  return Boolean(feedbackUrl(env));
 }
 
-function esc(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function feedbackUrl(env: Env): string {
+  const raw = (env.FEEDBACK_URL || DEFAULT_FEEDBACK).trim();
+  if (!raw) return "";
+  return raw.endsWith("/") ? raw : `${raw}/`;
+}
+
+function notifyOrigin(env: Env): string {
+  const found = (env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .find((s) => s.startsWith("https://"));
+  return found || "https://forma.revlev.org";
 }
 
 export function buildTelegramText(lead: Lead, tz: string): string {
   const lines = [
     `Новая заявка · ${routeLabel(lead.route)}`,
-    `Процедуры: ${esc(procedureLabels(lead.procedures))}`,
-    `Вопрос: ${esc(questionLabel(lead.main_question))}`,
-    `Кабинеты: ${esc(roomsLabel(lead.rooms))} · Стиль: ${esc(brandLabel(lead.brand_style))}`,
+    `Процедуры: ${procedureLabels(lead.procedures)}`,
+    `Вопрос: ${questionLabel(lead.main_question)}`,
+    `Кабинеты: ${roomsLabel(lead.rooms)} · Стиль: ${brandLabel(lead.brand_style)}`,
   ];
   if (lead.instagram) {
-    lines.push(`Instagram: ${esc(instagramCell(lead.instagram))}`);
+    lines.push(`Instagram: ${instagramCell(lead.instagram)}`);
   }
-  lines.push(`Контакт: ${esc(channelLabel(lead.channel))} ${esc(lead.contact)}`);
+  lines.push(`Контакт: ${channelLabel(lead.channel)} ${lead.contact}`);
   lines.push(`Разбор до: ${formatDeadline(lead.created_at, tz)}`);
   lines.push(`ID: ${lead.id}`);
   return lines.join("\n");
 }
 
+function payloadFor(lead: Lead, tz: string) {
+  const ig = instagramCell(lead.instagram);
+  return {
+    name: ig ? `Forma · ${ig}` : `Forma · ${routeLabel(lead.route)}`,
+    contact: `${channelLabel(lead.channel)} ${lead.contact}`.slice(0, 200),
+    message: buildTelegramText(lead, tz).slice(0, 2000),
+  };
+}
+
+async function postFeedback(
+  url: string,
+  origin: string,
+  body: { name: string; contact: string; message: string },
+): Promise<Response> {
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      Origin: origin,
+    },
+    body: JSON.stringify(body),
+  });
+}
+
 export async function syncTelegram(env: Env, lead: Lead): Promise<void> {
-  if (!telegramConfigured(env)) return;
+  const url = feedbackUrl(env);
+  if (!url) return;
+  const tz = env.TIMEZONE || "America/Argentina/Buenos_Aires";
+  const body = payloadFor(lead, tz);
+  const origin = notifyOrigin(env);
+
   try {
-    const res = await fetch(
-      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          chat_id: env.TELEGRAM_CHAT_ID,
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-          text: buildTelegramText(lead, env.TIMEZONE || "America/Argentina/Buenos_Aires"),
-        }),
-      },
-    );
+    let res = await postFeedback(url, origin, body);
+    if (res.status === 403 && origin !== FALLBACK_ORIGIN) {
+      res = await postFeedback(url, FALLBACK_ORIGIN, body);
+    }
     if (!res.ok) {
       console.log(`lead ${lead.id} notify_failed`);
       await markNotifyFail(env.DB, lead.id);
