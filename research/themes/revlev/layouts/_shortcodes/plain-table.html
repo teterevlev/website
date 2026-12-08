@@ -1,0 +1,32 @@
+{{- /*
+  Real HTML table (Markdown tables render as stacked cards).
+
+  {{< plain-table headers="Threshold,pwm1,Duty cycle" >}}
+  40 °C|90|~35%
+  50 °C|130|~51%
+  {{< /plain-table >}}
+*/ -}}
+{{- $headers := split (.Get "headers") "," -}}
+<div class="plain-table-wrap">
+<table class="plain-table">
+  <thead>
+    <tr>
+      {{- range $headers -}}
+      <th>{{ . | strings.TrimSpace | markdownify }}</th>
+      {{- end -}}
+    </tr>
+  </thead>
+  <tbody>
+    {{- range split (trim .Inner "\n\r") "\n" -}}
+      {{- $line := strings.TrimSpace . -}}
+      {{- if $line -}}
+    <tr>
+        {{- range split $line "|" -}}
+      <td>{{ . | strings.TrimSpace | markdownify }}</td>
+        {{- end -}}
+    </tr>
+      {{- end -}}
+    {{- end -}}
+  </tbody>
+</table>
+</div>
