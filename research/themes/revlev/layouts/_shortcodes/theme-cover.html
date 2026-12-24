@@ -1,6 +1,18 @@
 {{- $lightName := .Get "light" | default "cover.jpg" -}}
 {{- $darkName := .Get "dark" | default "cover-dark.jpg" -}}
-{{- $alt := .Get "alt" | default "" -}}
+{{- $alt := .Get "alt" -}}
+{{- if not $alt -}}
+  {{- with .Page.Params.image_alt -}}
+    {{- $alt = . -}}
+  {{- else -}}
+    {{- with $.Page.Params.cover_alt -}}
+      {{- $alt = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $alt -}}
+  {{- $alt = .Page.Title -}}
+{{- end -}}
 {{- $light := .Page.Resources.GetMatch $lightName -}}
 {{- $dark := .Page.Resources.GetMatch $darkName -}}
 {{- if or $light $dark -}}
