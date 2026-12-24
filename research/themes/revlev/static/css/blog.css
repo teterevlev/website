@@ -2677,3 +2677,58 @@ body:has(.landing-top) .site-main {
   display: inline-block;
   margin-left: 0.15em;
 }
+
+/* Hero tray: calm and lighter toward the bottom, so the dark cable in the
+   illustration stands out (light: fades to white; dark: to the cover colour) */
+.pool-canvas {
+  z-index: 0;
+}
+
+.pool::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--cx-base) / 0) 38%, rgb(var(--cx-base) / 0.75) 62%, rgb(var(--cx-base) / 0.96) 82%);
+}
+
+.pool img.pool-img {
+  z-index: 2;
+}
+
+.pool::after {
+  z-index: 3;
+}
+
+/* Appear on scroll: the hidden start state exists only while reveal.js runs */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.publications .post-card.reveal.reveal-in:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Dark: draw the cover as is, so its dark cable keeps its contrast;
+   the cover's background matches the tray and fades out at the edges */
+[data-theme="dark"] .pool img.pool-img {
+  mix-blend-mode: normal;
+}

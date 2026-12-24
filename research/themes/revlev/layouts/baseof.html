@@ -13,6 +13,7 @@
   </main>
   {{ partial "footer.html" . }}
   <script src="{{ "js/theme.js" | relURL }}?v={{ now.Unix }}"></script>
+  <script src="{{ "js/reveal.js" | relURL }}?v={{ now.Unix }}" defer></script>
   {{- if .IsHome }}
   <script src="{{ "js/caustics.js" | relURL }}?v={{ now.Unix }}" defer></script>
   {{- end }}
