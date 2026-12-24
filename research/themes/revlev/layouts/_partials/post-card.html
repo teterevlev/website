@@ -13,14 +13,22 @@
   {{- $imgLight = .Resources.GetMatch "{thumbnail*,Thumbnail*}" -}}
 {{- end -}}
 {{- $imgDark = .Resources.GetMatch "{cover-dark*,Cover-dark*}" -}}
+{{- $coverAlt := .Title -}}
+{{- with .Params.image_alt -}}
+  {{- $coverAlt = . -}}
+{{- else -}}
+  {{- with $.Params.cover_alt -}}
+    {{- $coverAlt = . -}}
+  {{- end -}}
+{{- end -}}
 <article class="post-card">
   {{- if or $imgLight $imgDark }}
   <a class="post-card-media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{- with $imgLight -}}
-    <img class="theme-cover-light{{ if $imgDark }} has-dark{{ end }}" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async" width="{{ .Width }}" height="{{ .Height }}">
+    <img class="theme-cover-light{{ if $imgDark }} has-dark{{ end }}" src="{{ .RelPermalink }}" alt="{{ $coverAlt }}" loading="lazy" decoding="async" width="{{ .Width }}" height="{{ .Height }}">
     {{- end -}}
     {{- with $imgDark -}}
-    <img class="theme-cover-dark" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async" width="{{ .Width }}" height="{{ .Height }}">
+    <img class="theme-cover-dark" src="{{ .RelPermalink }}" alt="{{ $coverAlt }}" loading="lazy" decoding="async" width="{{ .Width }}" height="{{ .Height }}">
     {{- end -}}
   </a>
   {{- end }}

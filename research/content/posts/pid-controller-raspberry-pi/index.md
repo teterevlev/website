@@ -3,6 +3,7 @@ title: "What Is a PID Controller? A Raspberry Pi Fan Example"
 date: 2026-11-23
 draft: false
 image: cover.jpg
+image_alt: "Raspberry Pi Active Cooler: PWM fan on the heatsink, four control wires visible"
 description: "PID control in plain words: what P, I and D each do, and why a PID loop keeps a Raspberry Pi fan at 35% instead of jumping between 51% and 75%. With code and a one-hour trace."
 summary: "A Raspberry Pi fan is usually switched on and off or stepped through fixed levels. With fixed steps, my fan kept jumping between 51% and 75% under load. A PID controller with a 55 °C setpoint held it at 35% and ~52 °C for most of an hour. I explain what each of the three letters does, when PID is worth it and when steps are enough, and what happens if the controller crashes."
 ---

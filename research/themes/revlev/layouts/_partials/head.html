@@ -104,6 +104,7 @@
 <meta name="twitter:image" content="{{ $ogURL }}">
 
 {{- $personId := "https://research.revlev.org/about/#person" -}}
+{{- $orgId := printf "%s#organization" ("" | absURL) -}}
 {{- $a := hugo.Data.author -}}
 {{- $faceRes := resources.Get "img/author-face.jpg" -}}
 {{- $personImage := "" -}}
@@ -128,36 +129,90 @@
 {{- if $personImage -}}
   {{- $person = merge $person (dict "image" $personImage) -}}
 {{- end -}}
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgId
+  "name" site.Title
+  "url" ("" | absURL)
+-}}
+{{- $logoURL := "" -}}
+{{- if fileExists "static/favicon.png" -}}
+  {{- $logoURL = "favicon.png" | absURL -}}
+{{- else if fileExists "static/img/og.png" -}}
+  {{- $logoURL = "img/og.png" | absURL -}}
+{{- else if fileExists "static/img/og.jpg" -}}
+  {{- $logoURL = "img/og.jpg" | absURL -}}
+{{- end -}}
+{{- if $logoURL -}}
+  {{- $org = merge $org (dict "logo" $logoURL) -}}
+{{- end -}}
 {{- $isAbout := eq .Layout "about" -}}
+{{- $isArticle := and .IsPage (not $isAbout) (or (eq .Section "posts") (eq .Section "news")) -}}
 {{- $pageLd := dict
-  "@type" (cond $isAbout "ProfilePage" (cond .IsPage "BlogPosting" "WebSite"))
+  "@type" (cond $isAbout "ProfilePage" (cond $isArticle "Article" (cond .IsHome "WebSite" "WebPage")))
   "name" $title
   "url" .Permalink
   "description" $desc
   "inLanguage" "en"
   "author" (dict "@id" $personId)
+  "publisher" (dict "@id" $orgId)
   "isPartOf" (dict
     "@type" "WebSite"
-    "name" "Oleg Teterevlev"
-    "url" "https://revlev.org/"
+    "name" site.Title
+    "url" ("" | absURL)
   )
 -}}
 {{- if $isAbout -}}
   {{- $pageLd = merge $pageLd (dict "mainEntity" (dict "@id" $personId)) -}}
 {{- end -}}
-{{- if and .IsPage (not $isAbout) -}}
+{{- if $isArticle -}}
   {{- $pageLd = merge $pageLd (dict
-    "headline" $title
-    "datePublished" (.Date.Format "2006-01-02")
-    "dateModified" (.Lastmod.Format "2006-01-02")
+    "headline" .Title
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" .Permalink
+    "author" (dict
+      "@type" "Person"
+      "@id" $personId
+      "name" $a.name
+      "url" ("about/" | absURL)
+      "jobTitle" $a.job_title
+      "sameAs" (slice $a.links.linkedin $a.links.github)
+    )
+    "publisher" (dict "@id" $orgId)
   ) -}}
   {{- if $ogURL -}}
     {{- $pageLd = merge $pageLd (dict "image" $ogURL) -}}
   {{- end -}}
 {{- end -}}
+{{- $graph := slice $pageLd $person $org -}}
+{{- $crumbSection := "" -}}
+{{- $crumbSectionURL := "" -}}
+{{- if .IsSection -}}
+  {{- $crumbSection = .Title -}}
+  {{- $crumbSectionURL = .Permalink -}}
+{{- else if $isArticle -}}
+  {{- with .CurrentSection -}}
+    {{- $crumbSection = .Title -}}
+    {{- $crumbSectionURL = .Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if $crumbSection -}}
+  {{- $crumbs := slice
+    (dict "@type" "ListItem" "position" 1 "name" site.Title "item" ("" | absURL))
+    (dict "@type" "ListItem" "position" 2 "name" $crumbSection "item" $crumbSectionURL)
+  -}}
+  {{- if $isArticle -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BreadcrumbList"
+    "itemListElement" $crumbs
+  ) -}}
+{{- end -}}
 {{- $ld := dict
   "@context" "https://schema.org"
-  "@graph" (slice $pageLd $person)
+  "@graph" $graph
 -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 
