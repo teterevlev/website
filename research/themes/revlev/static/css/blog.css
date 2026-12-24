@@ -1699,6 +1699,25 @@ a:hover .ext-icon {
   max-width: 22em;
 }
 
+.landing-request {
+  margin: var(--sp-md) 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-pale);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+
+.landing-second {
+  margin: var(--sp-md) 0 0;
+  color: var(--graphite);
+}
+
+.landing-second a {
+  color: var(--blue-deep);
+  font-weight: 500;
+}
+
 .landing-terms {
   margin: var(--sp-sm) 0 0;
   font-size: var(--fs-sm);

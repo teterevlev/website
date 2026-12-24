@@ -3,11 +3,13 @@
 <section class="page-intro landing-hero">
   <h1 class="page-title">{{ .Title }}</h1>
   {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
-  {{ with .Params.terms }}<p class="landing-terms">{{ . }}</p>{{ end }}
+  {{ with .Params.request }}<p class="landing-request">{{ . | markdownify }}</p>{{ end }}
   <div class="landing-actions">
-    <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">Discuss your project on LinkedIn</a>
+    <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">Get my process reviewed</a>
     <a class="btn btn-secondary" href="#publications">Read the engineering notes</a>
   </div>
+  {{ with .Params.second_opinion }}<p class="landing-second">{{ . }} <a href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">Send my agent for a second look</a></p>{{ end }}
+  {{ with .Params.terms }}<p class="landing-terms">{{ . }}</p>{{ end }}
 </section>
 
 <div class="prose landing">
