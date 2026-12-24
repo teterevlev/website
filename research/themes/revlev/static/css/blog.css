@@ -2671,3 +2671,9 @@ body:has(.landing-top) .site-main {
 .news-card-date {
   justify-self: start;
 }
+
+/* Many back-links on one footnote must wrap on phones */
+.footnote-backref {
+  display: inline-block;
+  margin-left: 0.15em;
+}
