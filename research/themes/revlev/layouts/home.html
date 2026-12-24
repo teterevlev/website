@@ -8,6 +8,7 @@
   {{- with .Resources.GetMatch "cover-dark.jpg" -}}{{- $hd = .Resize "960x webp q80" -}}{{- end -}}
 {{- end -}}
 <div class="landing-top">
+<div class="hero-bg" aria-hidden="true"><canvas class="hero-canvas" data-caustics data-strength="1.1" data-vignette=".15"></canvas></div>
 <section class="page-intro landing-hero">
   <h1 class="page-title">{{ .Title }}</h1>
   {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
@@ -20,7 +21,6 @@
   {{ with .Params.terms }}<p class="landing-terms">{{ . }}</p>{{ end }}
 </section>
 <div class="pool" aria-hidden="true">
-  <canvas class="pool-canvas" data-caustics data-strength="1.1" data-vignette=".4"></canvas>
   {{- with $hl }}<img class="pool-img theme-cover-light{{ if $hd }} has-dark{{ end }}" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" decoding="async" fetchpriority="high">{{ end }}
   {{- with $hd }}<img class="pool-img theme-cover-dark" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" decoding="async">{{ end }}
 </div>
