@@ -10,7 +10,7 @@
   function apply(theme) {
     root.setAttribute('data-theme', theme);
     try { localStorage.setItem('theme', theme); } catch (e) {}
-    if (meta) meta.content = theme === 'dark' ? '#14171c' : '#FFFFFF';
+    if (meta) meta.content = theme === 'dark' ? '#1B1C20' : '#EEF1F6';
     if (btn) {
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       btn.setAttribute('title', theme === 'dark' ? 'Light theme' : 'Dark theme');

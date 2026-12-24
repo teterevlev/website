@@ -13,5 +13,8 @@
   </main>
   {{ partial "footer.html" . }}
   <script src="{{ "js/theme.js" | relURL }}"></script>
+  {{- if .IsHome }}
+  <script src="{{ "js/caustics.js" | relURL }}" defer></script>
+  {{- end }}
 </body>
 </html>

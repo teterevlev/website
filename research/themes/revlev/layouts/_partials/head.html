@@ -23,7 +23,7 @@
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" id="theme-color-meta">
+<meta name="theme-color" content="#EEF1F6" id="theme-color-meta">
 <script>
 (function () {
   try {
@@ -33,7 +33,7 @@
       : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.getElementById('theme-color-meta');
-    if (meta) meta.content = theme === 'dark' ? '#14171c' : '#FFFFFF';
+    if (meta) meta.content = theme === 'dark' ? '#1B1C20' : '#EEF1F6';
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
@@ -279,9 +279,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Nunito:wght@800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ "css/blog.css" | relURL }}">
 {{- /* Site-wide full-text feed on every page; section feed on section pages */ -}}
 {{- with site.Home.OutputFormats.Get "RSS" }}

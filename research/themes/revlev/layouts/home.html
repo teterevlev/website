@@ -1,5 +1,13 @@
 {{ define "main" }}
 {{- $a := hugo.Data.author -}}
+{{- /* Hero illustration: a post's light and dark covers, standing in the caustics light */ -}}
+{{- $hp := site.GetPage (.Params.hero_post | default "/posts/when-cutting-power-isnt-safe") -}}
+{{- $hl := false -}}{{- $hd := false -}}
+{{- with $hp -}}
+  {{- with .Resources.GetMatch "cover.jpg" -}}{{- $hl = .Resize "960x webp q80" -}}{{- end -}}
+  {{- with .Resources.GetMatch "cover-dark.jpg" -}}{{- $hd = .Resize "960x webp q80" -}}{{- end -}}
+{{- end -}}
+<div class="landing-top">
 <section class="page-intro landing-hero">
   <h1 class="page-title">{{ .Title }}</h1>
   {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
@@ -11,6 +19,12 @@
   {{ with .Params.second_opinion }}<p class="landing-second">{{ . }} <a href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">Send my agent for a second look</a></p>{{ end }}
   {{ with .Params.terms }}<p class="landing-terms">{{ . }}</p>{{ end }}
 </section>
+<div class="pool" aria-hidden="true">
+  <canvas class="pool-canvas" data-caustics data-strength="1.1" data-vignette=".4"></canvas>
+  {{- with $hl }}<img class="pool-img theme-cover-light{{ if $hd }} has-dark{{ end }}" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" decoding="async" fetchpriority="high">{{ end }}
+  {{- with $hd }}<img class="pool-img theme-cover-dark" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" decoding="async">{{ end }}
+</div>
+</div>
 
 <div class="prose landing">
   {{ .Content }}

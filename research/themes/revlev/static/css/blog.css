@@ -2,23 +2,32 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
+  --page: #EEF1F6;
   --white: #FFFFFF;
-  --snow: #FAFBFC;
-  --ash: #F2F3F5;
-  --mist: #E8EAED;
+  --snow: #F7F8FB;
+  --ash: #EEF1F6;
+  --mist: #E3E7EF;
   --smoke: #C4C8CF;
-  --slate: #8A8F98;
-  --graphite: #5C6370;
-  --ink: #1A1D23;
-  --blue-pale: #EDF2FF;
+  --slate: #687080;
+  --graphite: #4B5361;
+  --ink: #1A1D24;
+  --blue-pale: #E4ECFB;
   --blue-light: #B4C6FC;
-  --blue: #4A6CF7;
-  --blue-deep: #2A4AD4;
-  --blue-ink: #1B2F80;
+  --blue: #4B7BDC;
+  --blue-deep: #2F5FC4;
+  --blue-ink: #1F47A0;
+  --on-blue: #FFFFFF;
+  --sh: 0 1px 0 #FFFFFF inset, 0 2px 4px rgb(30 50 100 / 0.05), 0 24px 48px -24px rgb(35 65 140 / 0.28);
+  --sh-press: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 4px 0 var(--mist);
+  --r-lg: 36px;
+  --r-md: 28px;
+  --cx-base: 255 255 255;
+  --cx-tint: 214 228 255;
+  --cx-accent: 75 123 220;
   --red: #E5484D;
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Russo One", var(--font);
+  --font-display: "Nunito", var(--font);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
@@ -38,19 +47,26 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --white: #14171c;
-  --snow: #1a1d23;
-  --ash: #242830;
-  --mist: #2e333c;
-  --smoke: #5c6370;
-  --slate: #9aa0a8;
-  --graphite: #c4c8cf;
-  --ink: #f2f3f5;
-  --blue-pale: #0f1218;
-  --blue-light: #3d4f8c;
-  --blue: #7b93f8;
-  --blue-deep: #a8b8fc;
-  --blue-ink: #c5d0ff;
+  --page: #1B1C20;
+  --white: #26272C;
+  --snow: #2E3036;
+  --ash: #34363D;
+  --mist: #3A3D45;
+  --smoke: #5C6370;
+  --slate: #A0A7B3;
+  --graphite: #BCC2CC;
+  --ink: #F2F3F6;
+  --blue-pale: #2A3550;
+  --blue-light: #3D4F8C;
+  --blue: #7EA4FF;
+  --blue-deep: #9DB8FF;
+  --blue-ink: #C5D0FF;
+  --on-blue: #0D1430;
+  --sh: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 2px 4px rgb(0 0 0 / 0.25), 0 28px 50px -24px rgb(0 0 0 / 0.6);
+  --sh-press: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 4px 0 #15161A;
+  --cx-base: 38 39 44;
+  --cx-tint: 46 70 136;
+  --cx-accent: 126 164 255;
   --red: #F07A7A;
 }
 
@@ -1898,4 +1914,760 @@ a:hover .ext-icon {
   .landing-cta .btn {
     width: 100%;
   }
+}
+
+/* ============================================================
+   TOY DESIGN (Dec 2026): soft plastic panels and buttons in the style
+   of the article illustrations, the revlev.org caustics shader in a
+   rounded tray on the home page. Later rules override earlier ones.
+   ============================================================ */
+body {
+  background: var(--page);
+}
+
+.page-title,
+.publications-title,
+.prose h2,
+.landing h2,
+.header-title,
+.about-section-title {
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+/* Header: a plastic bar that sticks to the very top while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--white) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--mist), 0 10px 30px -18px rgb(35 65 140 / 0.35);
+}
+
+.site-header .shell,
+.site-footer .shell {
+  width: min(100%, calc(74rem + 2 * var(--content-pad-x)));
+}
+
+.site-header-inner {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.header-back,
+.header-title,
+.header-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+
+.header-back {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.header-brand {
+  gap: 0.25rem;
+  margin-right: auto;
+  margin-left: var(--sp-sm);
+}
+
+.header-brand > a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+}
+
+.header-title {
+  font-family: var(--font);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.header-brand > a.is-active {
+  background: var(--blue-pale);
+  color: var(--blue-ink);
+}
+
+.theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--snow);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+@media (max-width: 760px) {
+  .site-header-inner {
+    row-gap: 0.25rem;
+  }
+
+  .header-back {
+    display: none;
+  }
+
+  .header-brand {
+    margin-left: -0.6rem;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    gap: var(--sp-md);
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+}
+
+/* Pages sit on one plastic sheet; covers share its colour, so they show without a frame */
+.site-main {
+  width: min(calc(100% - 1.5rem), calc(var(--content-max) + 2 * var(--content-pad-x) + 4rem));
+  margin: 1.25rem auto 2.5rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem);
+  border: 0;
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+}
+
+.site-main--wide {
+  width: min(calc(100% - 1.5rem), calc(var(--content-max-wide) + 2 * var(--content-pad-x) + 4rem));
+}
+
+.page-title {
+  line-height: 1.08;
+}
+
+.page-intro,
+.post-header {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.theme-cover {
+  margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4rem)) 1.5em;
+}
+
+.theme-cover img,
+.prose img,
+.prose-video {
+  border-radius: 0;
+}
+
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  line-height: 1.2;
+  margin-top: 2em;
+}
+
+.prose h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.prose code {
+  border-radius: 8px;
+  padding: 0.12em 0.4em;
+  background: var(--snow);
+  color: var(--blue-deep);
+}
+
+.prose pre {
+  border: 0;
+  border-radius: 22px;
+  background: #1C2238;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.3);
+  padding: 1.25rem 1.4rem;
+}
+
+.prose pre code {
+  background: transparent;
+  color: #E6EBFF;
+}
+
+.article-update {
+  border-radius: 22px;
+  background: var(--blue-pale);
+}
+
+.prose blockquote {
+  border-left: 0;
+  padding: 0.9rem 1.2rem;
+  border-radius: 22px;
+  background: var(--snow);
+}
+
+/* Buttons: tactile plastic, pressed on click */
+.btn {
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primary,
+[data-theme="dark"] .btn-primary {
+  background: var(--blue);
+  color: var(--on-blue);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 5px 0 var(--blue-ink), 0 14px 24px -10px rgb(47 95 196 / 0.6);
+}
+
+[data-theme="dark"] .btn-primary {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 5px 0 #3A63C8, 0 14px 24px -10px rgb(0 0 0 / 0.6);
+}
+
+.btn-primary:hover,
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--blue);
+  color: var(--on-blue);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 1px 0 var(--blue-ink);
+}
+
+.btn-secondary {
+  background: var(--snow);
+  color: var(--ink);
+  box-shadow: var(--sh-press);
+}
+
+.btn-secondary:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--mist);
+}
+
+.btn:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---- Home ---- */
+body:has(.landing-top) .site-main {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  width: min(calc(100% - 1.5rem), calc(74rem + 2 * var(--content-pad-x)));
+  padding: 0 0 1rem;
+}
+
+.landing-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.landing-hero {
+  margin: 0;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--white);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+}
+
+.landing-hero .page-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 1.1rem;
+}
+
+.landing-hero .page-lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+.landing-request {
+  border-left: 0;
+  border-radius: 22px;
+  padding: 1rem 1.25rem;
+  background: var(--snow);
+  box-shadow: inset 0 2px 6px rgb(30 50 100 / 0.08);
+}
+
+/* The pool: caustics light in a rounded tray, a toy standing in it */
+.pool {
+  position: relative;
+  min-height: 26rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+  background:
+    radial-gradient(60% 50% at 30% 30%, rgb(var(--cx-tint) / 0.9), transparent 70%),
+    radial-gradient(50% 45% at 75% 70%, rgb(var(--cx-tint) / 0.8), transparent 70%),
+    rgb(var(--cx-base));
+}
+
+.pool-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pool::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 10px rgb(255 255 255 / 0.55), inset 0 12px 30px rgb(30 60 140 / 0.12);
+}
+
+[data-theme="dark"] .pool::after {
+  box-shadow: inset 0 0 0 10px rgb(255 255 255 / 0.04), inset 0 12px 30px rgb(0 0 0 / 0.35);
+}
+
+.pool img.pool-img {
+  position: relative;
+  width: min(108%, 40rem);
+  max-width: none;
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%);
+}
+
+[data-theme="dark"] .pool img.pool-img {
+  mix-blend-mode: lighten;
+}
+
+[data-theme="dark"] .pool img.pool-img.theme-cover-light.has-dark {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .landing-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pool {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.landing {
+  max-width: none;
+}
+
+.landing h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  margin: clamp(3.5rem, 8vw, 6rem) 0 0.5rem;
+  text-wrap: balance;
+}
+
+.landing > h2:first-child {
+  margin-top: 0;
+}
+
+.landing h2:not(#frequently-asked-questions) + p {
+  font-size: 1.1875rem;
+  max-width: 42rem;
+}
+
+.landing > p,
+.landing > ol,
+.landing > h3,
+.landing > h3 + ul {
+  max-width: 48rem;
+}
+
+/* Pains, review, outcomes: plastic cards with a blue ring */
+.landing h2 + p + ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.landing h2 + p + ul > li {
+  position: relative;
+  padding: 1.6rem 1.6rem 1.6rem 5.25rem;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--sh);
+  font-size: 1rem;
+}
+
+.landing h2 + p + ul > li::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  top: 1.6rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--snow);
+  box-shadow: inset 0 0 0 5px var(--blue), 0 3px 0 var(--blue-ink);
+}
+
+.landing h2 + p + ul > li strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.prose.landing li + li {
+  margin-top: 0;
+}
+
+/* Call to action: a big blue plastic slab */
+.landing-cta {
+  margin: 1.75rem 0;
+  padding: 1.75rem 2rem;
+  border: 0;
+  border-radius: 32px;
+  background: var(--blue);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.3) inset, 0 8px 0 var(--blue-ink), 0 30px 50px -24px rgb(47 95 196 / 0.6);
+}
+
+[data-theme="dark"] .landing-cta {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.3) inset, 0 8px 0 #3A63C8, 0 30px 50px -24px rgb(0 0 0 / 0.6);
+}
+
+.prose .landing-cta-text {
+  color: var(--on-blue);
+  font-size: 1.125rem;
+}
+
+.landing-cta .btn-primary,
+[data-theme="dark"] .landing-cta .btn-primary {
+  background: #FFFFFF;
+  color: #1F47A0;
+  box-shadow: 0 5px 0 rgb(0 0 0 / 0.18);
+}
+
+.landing-cta .btn-primary:hover,
+[data-theme="dark"] .landing-cta .btn-primary:hover {
+  background: #FFFFFF;
+  color: #1F47A0;
+}
+
+/* Process: numbered plastic cards along a dashed path */
+.landing ol {
+  max-width: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 1.75rem;
+  position: relative;
+}
+
+.landing ol::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 2.6rem;
+  bottom: 2.6rem;
+  border: 3px dashed color-mix(in srgb, var(--blue) 55%, transparent);
+  border-radius: 60px;
+  pointer-events: none;
+}
+
+.landing ol > li {
+  counter-increment: step;
+  position: relative;
+  margin: 0;
+  padding: 4.75rem 1.4rem 1.5rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--sh);
+  color: var(--graphite);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.landing ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.4rem;
+  top: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 900 1.2rem/1 var(--font-display);
+  color: var(--blue-ink);
+  background: var(--snow);
+  box-shadow: inset 0 0 0 4px var(--blue), 0 3px 0 var(--blue-ink);
+}
+
+.landing ol > li strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .landing ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .landing ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .landing ol::before {
+    display: none;
+  }
+}
+
+/* Comparison table on a plastic sheet */
+.landing .plain-table-wrap {
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--sh);
+  padding: 0.5rem 1rem;
+}
+
+.landing .plain-table tbody tr:last-child td {
+  background: var(--blue-pale);
+}
+
+/* FAQ: each question on its own card */
+#frequently-asked-questions ~ p:not(:last-child) {
+  max-width: 48rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--sh);
+  color: var(--graphite);
+}
+
+#frequently-asked-questions ~ p strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+#frequently-asked-questions ~ h2 ~ p {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Author bento tiles become plastic too */
+.author-tile {
+  border: 0 !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--sh);
+}
+
+/* Publications and news on the home page */
+.site-main--wide:has(.publications),
+.site-main--wide:has(.home-news) {
+  width: min(calc(100% - 1.5rem), calc(74rem + 2 * var(--content-pad-x)));
+  margin-top: 0;
+  padding: clamp(3rem, 7vw, 5rem) 0 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.publications-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.publications .post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+  gap: 1.5rem;
+}
+
+.publications .post-card,
+.publications .post-card:first-child,
+.publications .post-card:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 32px;
+  background: var(--white);
+  box-shadow: var(--sh);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.publications .post-card:hover {
+  transform: translateY(-4px);
+}
+
+.publications .post-card-media {
+  width: 100%;
+  border-radius: 24px;
+  background: var(--white);
+}
+
+/* Full frame, never cropped (see README: covers) */
+.publications .post-card-media img {
+  width: 100%;
+  height: auto;
+}
+
+.publications .post-card-body {
+  padding: 0 0.6rem;
+}
+
+.publications .post-card-title {
+  order: -1;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.publications .post-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.publications .post-date,
+.news-card-date {
+  align-self: flex-start;
+  margin: 0.5rem 0 0.4rem;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: var(--snow);
+  color: var(--graphite);
+  letter-spacing: 0.02em;
+}
+
+.publications .post-card-summary {
+  font-size: 0.9375rem;
+}
+
+.home-news .news-card,
+.home-news .news-card:first-child,
+.home-news .news-card:last-child {
+  padding: 1.5rem 1.75rem;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--sh);
+}
+
+.home-news .news-list {
+  gap: 1rem;
+}
+
+.news-card-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+/* Lists on section pages (posts, news) inside the sheet */
+.post-card-media {
+  border-radius: 16px;
+  background: var(--white);
+}
+
+/* Footer */
+.site-footer {
+  background: transparent;
+  border-top: 0;
+}
+
+.site-footer-inner {
+  padding-top: var(--sp-md);
+}
+
+/* Author card at the end of a post */
+.author-card {
+  border-top: 0;
+  margin-top: var(--sp-xl);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--r-md);
+  background: var(--snow);
+}
+
+.author-card-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 640px) {
+  .landing h2 + p + ul > li {
+    padding: 1.4rem 1.25rem 1.4rem 4.5rem;
+  }
+
+  .landing h2 + p + ul > li::before {
+    left: 1.1rem;
+  }
+
+  .site-main {
+    width: calc(100% - 1rem);
+    border-radius: var(--r-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .publications .post-card {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .publications .post-card:hover {
+    transform: none;
+  }
+}
+
+/* Four review questions: two by two, no orphan card */
+@media (min-width: 700px) {
+  .landing #whats-in-the-free-review + p + ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.landing h2 + p + ul + p {
+  margin-top: 1.5rem;
+}
+
+.news-card-date {
+  justify-self: start;
 }
