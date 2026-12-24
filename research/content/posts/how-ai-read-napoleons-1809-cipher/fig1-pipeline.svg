@@ -24,7 +24,7 @@
   </defs>
 
   <text class="pl-t pl-title" x="20" y="36">Six stages from one scanned plate to a checkable key</text>
-  <text class="pl-t pl-sub" x="20" y="58">GPT-6 Astra, about six hours of model time · Source: Church, 2026</text>
+  <text class="pl-t pl-sub" x="20" y="58">GPT-6 Astra, about six hours of model time Â· Source: Church, 2026</text>
 
   <g id="stage-1">
     <rect class="pl-box" x="20" y="80" width="290" height="110" rx="8"/>
@@ -32,7 +32,7 @@
     <text class="pl-t pl-name" x="56" y="108">Transcribe</text>
     <text class="pl-t pl-body" x="36" y="134">Plate cut into 24 row crops</text>
     <text class="pl-t pl-body" x="36" y="154">Each distinct mark gets a label</text>
-    <text class="pl-t pl-body" x="36" y="174">1,310 units · 155 cipher signs</text>
+    <text class="pl-t pl-body" x="36" y="174">1,310 units Â· 155 cipher signs</text>
   </g>
   <g id="stage-2">
     <rect class="pl-box" x="335" y="80" width="290" height="110" rx="8"/>
@@ -73,7 +73,7 @@
     <text class="pl-t pl-name" x="686" y="278">Attack the result</text>
     <text class="pl-t pl-body" x="666" y="304">Rerun from scratch without</text>
     <text class="pl-t pl-body" x="666" y="324">Marmont's memoirs or any</text>
-    <text class="pl-t pl-body" x="666" y="344">Napoleonic text ’ same reading</text>
+    <text class="pl-t pl-body" x="666" y="344">Napoleonic text â†’ same reading</text>
   </g>
 
   <g id="connectors">
@@ -88,7 +88,7 @@
   <g id="output">
     <rect class="pl-band" x="20" y="380" width="920" height="50" rx="8"/>
     <text class="pl-t pl-label" x="36" y="410">Output:</text>
-    <text class="pl-t pl-body" x="100" y="410">key.tsv + transcription.txt  ’  literal text (computed by script)  ’  29 documented edits  ’  reading</text>
+    <text class="pl-t pl-body" x="100" y="410">key.tsv + transcription.txt  â†’  literal text (computed by script)  â†’  29 documented edits  â†’  reading</text>
   </g>
 
   <text class="pl-t pl-source" x="20" y="455">Stage 6 is reported by the author; its run is not included in the published package v1.0.0.</text>

@@ -1,0 +1,100 @@
+{{- /*
+  Full-text RSS 2.0 feed for the home page (all posts and news) and for each
+  section (/posts/index.xml, /news/index.xml).
+
+  Each item carries:
+  - pubDate            first publication (front matter `date`)
+  - dcterms:modified   last real content change (front matter `lastmod`, else `date`)
+  - description        short plain-text summary
+  - content:encoded    the full article HTML with absolute URLs
+
+  New news issues appear here on the next Cloudflare build; nothing to do by hand.
+*/ -}}
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "in" (slice "posts" "news") -}}
+{{- else -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+  {{- $pages = first $limit $pages -}}
+{{- end -}}
+{{- $base := "" | absURL -}}
+{{- $channelTitle := cond .IsHome (printf "%s — %s" site.Title site.Params.author) (printf "%s — %s" .Title site.Title) -}}
+{{- $channelDesc := cond .IsHome site.Params.description (.Description | default (printf "%s on %s" .Title site.Title)) -}}
+{{- $updated := .Lastmod -}}
+{{- range $pages -}}
+  {{- if gt .Lastmod.Unix $updated.Unix -}}{{- $updated = .Lastmod -}}{{- end -}}
+{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:dcterms="http://purl.org/dc/terms/">
+  <channel>
+    <title>{{ $channelTitle }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ $channelDesc }}</description>
+    <language>{{ site.Language.Locale | default "en-US" }}</language>
+    <generator>Hugo</generator>
+    {{- with site.Params.author }}
+    <managingEditor>{{ . }}</managingEditor>
+    {{- end }}
+    <lastBuildDate>{{ $updated.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    <image>
+      <url>{{ "favicon.png" | absURL }}</url>
+      <title>{{ $channelTitle }}</title>
+      <link>{{ .Permalink }}</link>
+    </image>
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
+    {{- end }}
+    {{- range $pages }}
+    {{- $p := . -}}
+    {{- $summary := partial "short-text.html" (dict "text" (.Params.summary | default .Description | default .Summary) "limit" 300) -}}
+    {{- /* Full HTML with absolute links, images and videos */ -}}
+    {{- $html := string .Content -}}
+    {{- /* Dark-theme cover duplicates the light one in readers */ -}}
+    {{- $html = replaceRE `<img class="theme-cover-dark"[^>]*>` "" $html -}}
+    {{- /* Interactive demos need the page's scripts and styles: link to the page instead */ -}}
+    {{- $demoLink := printf `<p><a href="%s">Interactive demo: open it on the site →</a></p>` .Permalink -}}
+    {{- $html = replaceRE `(?s)<aside class="article-demo".*?</aside>` $demoLink $html -}}
+    {{- $html = replaceRE `(?s)<script.*?</script>` "" $html -}}
+    {{- $html = replaceRE `(?s)<style.*?</style>` "" $html -}}
+    {{- /* In-page anchors (#fn:1) → absolute */ -}}
+    {{- $html = replaceRE `(href)="#([^"]*)"` (printf `$1="%s#$2"` .Permalink) $html -}}
+    {{- /* Root-relative (/posts/x/cover.jpg) → absolute */ -}}
+    {{- $html = replaceRE `(src|href|poster)="/([^/"][^"]*)?"` (printf `$1="%s$2"` $base) $html -}}
+    {{- /* Bundle-relative (attempts.svg, ./fig.svg) → absolute */ -}}
+    {{- $html = replaceRE `(src|href|poster)="(?:\./)?([^"#:/][^":]*)"` (printf `$1="%s$2"` .Permalink) $html -}}
+    {{- /* Cover image on top for posts that don't put one in the body */ -}}
+    {{- $cover := false -}}
+    {{- with .Params.image }}{{ $cover = $p.Resources.GetMatch . }}{{ end -}}
+    {{- if not $cover }}{{ $cover = .Resources.GetMatch "{cover.jpg,cover.png,cover.webp}" }}{{ end -}}
+    {{- if and $cover (not (strings.Contains $html $cover.Permalink)) -}}
+      {{- $html = printf `<p><img src="%s" alt="%s" width="%d" height="%d"></p>%s` $cover.Permalink (.Params.image_alt | default .Title) $cover.Width $cover.Height $html -}}
+    {{- end -}}
+    {{- with .Params.summary -}}
+      {{- $html = printf `<p><em>%s</em></p>%s` (. | plainify | htmlEscape) $html -}}
+    {{- end }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <dcterms:created>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</dcterms:created>
+      <dcterms:modified>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</dcterms:modified>
+      <dc:creator>{{ site.Params.author }}</dc:creator>
+      <category>{{ cond (eq .Section "news") "News" "Research" }}</category>
+      {{- with $cover }}
+      <enclosure url="{{ .Permalink }}" length="{{ len .Content }}" type="{{ .MediaType.Type }}" />
+      {{- end }}
+      <description>{{ $summary }}</description>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (replace $html "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

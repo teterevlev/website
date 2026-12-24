@@ -1,0 +1,20 @@
+{{- /*
+  Reads the page's visible FAQ section and returns a slice of
+  (dict "q" question "a" answer) in plain text, so JSON-LD always matches
+  what readers see. A FAQ section is an h2 whose id is "faq" or
+  "frequently-asked-questions"; each item is a paragraph that starts with
+  a bold question: **Question?** Answer.
+*/ -}}
+{{- $items := slice -}}
+{{- $html := string .Content -}}
+{{- with findRESubmatch `(?s)<h2 id="(?:faq|frequently-asked-questions)">.*?</h2>(.*?)(?:<h2[ >]|<aside|<div class="footnotes"|$)` $html 1 -}}
+  {{- $section := index (index . 0) 1 -}}
+  {{- range findRESubmatch `(?s)<p><strong>(.*?\?)</strong>\s*(.*?)</p>` $section -}}
+    {{- $q := index . 1 | replaceRE `(?s)<sup.*?</sup>` "" | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- $a := index . 2 | replaceRE `(?s)<sup.*?</sup>` "" | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- if and $q $a -}}
+      {{- $items = $items | append (dict "q" $q "a" $a) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

@@ -1,0 +1,24 @@
+{{- /*
+  Returns plain text no longer than `limit` characters, cut at the end of a
+  sentence when one fits, otherwise at a word boundary with "…".
+  Never cuts mid-word or mid-sentence without saying so.
+  {{ partial "short-text.html" (dict "text" .Params.summary "limit" 160) }}
+*/ -}}
+{{- $t := .text | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $t = replaceRE `\s+` " " $t -}}
+{{- $limit := .limit | default 160 -}}
+{{- $out := $t -}}
+{{- if gt (strings.RuneCount $t) $limit -}}
+  {{- $cut := substr $t 0 $limit -}}
+  {{- $sentence := "" -}}
+  {{- with findRE `^.*[.!?](?:\s|$)` $cut 1 -}}
+    {{- $sentence = index . 0 | strings.TrimSpace -}}
+  {{- end -}}
+  {{- if ge (strings.RuneCount $sentence) (div $limit 3) -}}
+    {{- $out = $sentence -}}
+  {{- else -}}
+    {{- $words := replaceRE `\s+\S*$` "" (substr $t 0 (sub $limit 1)) -}}
+    {{- $out = printf "%s…" (strings.TrimRight " ,;:—–-" $words) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

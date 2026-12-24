@@ -1,5 +1,5 @@
 {{- $blurb := "" -}}
-{{- with .Params.summary -}}
+{{- with (.Params.card_summary | default .Params.summary) -}}
   {{- $blurb = . -}}
 {{- else -}}
   {{- with .Description -}}
@@ -10,12 +10,13 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $h := cond page.IsHome "h3" "h2" -}}
 <article class="news-card">
   <time class="news-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
   <div class="news-card-body">
-    <h2 class="news-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ if eq $h "h3" }}<h3 class="news-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ else }}<h2 class="news-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
     {{ with $blurb }}
-    <p class="news-card-summary">{{ . | plainify | truncate 220 }}</p>
+    <p class="news-card-summary">{{ partial "short-text.html" (dict "text" . "limit" 220) }}</p>
     {{ end }}
   </div>
 </article>

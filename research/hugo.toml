@@ -1,5 +1,7 @@
 baseURL = "https://research.revlev.org/"
 locale = "en-US"
+# Dates without an offset in front matter are Buenos Aires time
+timeZone = "America/Argentina/Buenos_Aires"
 title = "Research"
 theme = "revlev"
 
