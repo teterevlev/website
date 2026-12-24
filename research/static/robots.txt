@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://research.revlev.org/sitemap.xml
+# Full-text RSS feed of all posts and news; Google accepts RSS feeds as sitemaps
+Sitemap: https://research.revlev.org/index.xml

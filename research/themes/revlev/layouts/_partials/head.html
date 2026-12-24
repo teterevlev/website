@@ -8,12 +8,14 @@
 {{- else -}}
   {{- $title = printf "%s — %s" site.Title site.Params.author -}}
 {{- end -}}
+{{- /* Meta description: `description` as written; otherwise a short cut of
+     summary / page summary that ends on a sentence (search shows ~160 chars). */ -}}
 {{- $desc := "" -}}
 {{- with .Description -}}{{- $desc = . -}}{{- else -}}
-  {{- with .Params.summary -}}{{- $desc = . -}}{{- else -}}
-    {{- with .Summary -}}{{- $desc = (. | plainify | truncate 160) -}}{{- else -}}
-      {{- $desc = site.Params.description -}}
-    {{- end -}}
+  {{- with (.Params.summary | default .Summary) -}}
+    {{- $desc = partial "short-text.html" (dict "text" . "limit" 160) -}}
+  {{- else -}}
+    {{- $desc = site.Params.description -}}
   {{- end -}}
 {{- end -}}
 <title>{{ $title }}</title>
@@ -210,6 +212,27 @@
     "itemListElement" $crumbs
   ) -}}
 {{- end -}}
+{{- /* FAQPage from the visible "## FAQ" / "## Frequently asked questions"
+     section: each "**Question?** Answer" paragraph becomes one Question. */ -}}
+{{- if $isArticle -}}
+  {{- $faq := partial "faq-items.html" . -}}
+  {{- with $faq -}}
+    {{- $qs := slice -}}
+    {{- range . -}}
+      {{- $qs = $qs | append (dict
+        "@type" "Question"
+        "name" .q
+        "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+      ) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict
+      "@type" "FAQPage"
+      "@id" (printf "%s#faq" $.Permalink)
+      "url" $.Permalink
+      "mainEntity" $qs
+    ) -}}
+  {{- end -}}
+{{- end -}}
 {{- $ld := dict
   "@context" "https://schema.org"
   "@graph" $graph
@@ -222,6 +245,13 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ "css/blog.css" | relURL }}">
-{{- with .OutputFormats.Get "RSS" -}}
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- /* Site-wide full-text feed on every page; section feed on section pages */ -}}
+{{- with site.Home.OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} — {{ site.Params.author }}" href="{{ .Permalink }}">
 {{- end -}}
+{{- if .IsSection -}}
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Title }} — {{ site.Title }}" href="{{ .Permalink }}">
+{{- end -}}
+{{- end -}}
+<link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | absURL }}">

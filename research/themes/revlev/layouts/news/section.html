@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="page-intro">
-  <p class="news-kicker">Three issues a week</p>
+  <p class="news-kicker">Three issues a week · <a href="{{ "news/index.xml" | relURL }}" type="application/rss+xml">RSS</a></p>
   <h1 class="page-title">{{ .Title }}</h1>
   {{ with .Content }}
   <div class="page-lead prose">{{ . }}</div>

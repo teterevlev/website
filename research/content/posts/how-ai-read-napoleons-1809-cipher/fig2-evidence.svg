@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 960 420" width="960" height="420"
      role="img" aria-labelledby="ev-title ev-desc">
   <title id="ev-title">The key writes 97% of the letter; editors touched about 3%</title>
-  <desc id="ev-desc">Top bar: 1,300 cipher units by evidence class  427 match Tant's published table, 805 are supported in several word contexts, 54 are contextual or sparse, 14 are affected by defects on the plate. Bottom bar: the literal key output has 1,438 letters; about 44 letter positions were changed by 29 documented editorial interventions, about 3%.</desc>
+  <desc id="ev-desc">Top bar: 1,300 cipher units by evidence class — 427 match Tant's published table, 805 are supported in several word contexts, 54 are contextual or sparse, 14 are affected by defects on the plate. Bottom bar: the literal key output has 1,438 letters; about 44 letter positions were changed by 29 documented editorial interventions, about 3%.</desc>
   <defs>
     <style>
       .ev-t { font-family: var(--font, "Inter", -apple-system, "Segoe UI", sans-serif); }

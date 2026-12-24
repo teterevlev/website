@@ -21,6 +21,10 @@
     {{- $coverAlt = . -}}
   {{- end -}}
 {{- end -}}
+{{- /* Under the home page's "Publications" h2 the card title is an h3;
+     on the /posts/ list (directly under the h1) it stays an h2. */ -}}
+{{- $h := cond page.IsHome "h3" "h2" -}}
+{{- $blurb := .Params.card_summary | default .Params.summary | default .Description | default .Summary -}}
 <article class="post-card">
   {{- if or $imgLight $imgDark }}
   <a class="post-card-media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
@@ -33,18 +37,10 @@
   </a>
   {{- end }}
   <div class="post-card-body">
-    <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ if eq $h "h3" }}<h3 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ else }}<h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
     <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-    {{ with .Params.summary }}
-    <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
-    {{ else }}
-    {{ with .Description }}
-    <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
-    {{ else }}
-    {{ with .Summary }}
-    <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
-    {{ end }}
-    {{ end }}
+    {{ with $blurb }}
+    <p class="post-card-summary">{{ partial "short-text.html" (dict "text" . "limit" 220) }}</p>
     {{ end }}
   </div>
 </article>
