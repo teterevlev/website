@@ -174,12 +174,39 @@ Copy the badge markup from an existing demo; don’t re-style it per fragment.
 
 Same bundle: `![alt](photo.jpg)`. Or under `static/`: `![alt](/img/photo.jpg)`.
 
+## News digests
+
+News issues live in `content/news/` and are listed at [`/news/`](https://research.revlev.org/news/). Cadence: three issues a week.
+
+Drop the incoming Markdown as a single file (page bundle optional):
+
+```
+content/news/robotics-ai-radar-2026-12-16.md
+```
+
+Keep the same front matter as the source digest. `description` is used as the card blurb and the article lead when `summary` is absent:
+
+```yaml
+---
+title: "Robotics & AI Radar: …"
+date: 2026-12-16T07:00:00-03:00
+lastmod: 2026-12-16T07:00:00-03:00
+slug: "robotics-ai-radar-2026-12-16"
+description: "One or two sentences for the list and social preview."
+draft: false
+---
+```
+
+Inline Markdown links are fine here — digests point at primary posts, papers, and project pages. The article layout already shows the author card, so a trailing “Written by …” line is optional.
+
+Do **not** commit a scratch `news.md` at the repo root. Put the issue into `content/news/` when it is ready to publish.
+
 ## Publish
 
 1. Set `draft: false`.
 2. Commit and push to `main` (from the repo root).
 3. Cloudflare Pages rebuilds automatically (root directory = `research`).
-4. Open `https://research.revlev.org/posts/your-slug/`.
+4. Open `https://research.revlev.org/posts/your-slug/` or `https://research.revlev.org/news/your-slug/`.
 
 Local production build (optional):
 
@@ -211,6 +238,9 @@ research/
         index.md
         cover.jpg
         cover-dark.jpg
+    news/
+      _index.md        ← /news/
+      issue-slug.md    ← one digest per file
   data/author.yaml     ← author bento / about / cards
   themes/revlev/       ← look & feel
   static/              ← favicon, default og.jpg (1200×630 for social) + og.png source

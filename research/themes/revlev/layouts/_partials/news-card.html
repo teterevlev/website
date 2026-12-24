@@ -1,0 +1,21 @@
+{{- $blurb := "" -}}
+{{- with .Params.summary -}}
+  {{- $blurb = . -}}
+{{- else -}}
+  {{- with .Description -}}
+    {{- $blurb = . -}}
+  {{- else -}}
+    {{- with .Summary -}}
+      {{- $blurb = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<article class="news-card">
+  <time class="news-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+  <div class="news-card-body">
+    <h2 class="news-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with $blurb }}
+    <p class="news-card-summary">{{ . | plainify | truncate 220 }}</p>
+    {{ end }}
+  </div>
+</article>

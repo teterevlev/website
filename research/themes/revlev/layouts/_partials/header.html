@@ -1,10 +1,12 @@
 {{- $isAbout := eq .Layout "about" -}}
 {{- $isHome := .IsHome -}}
+{{- $isNews := eq .Section "news" -}}
 <header class="site-header">
   <div class="shell site-header-inner">
     <a class="header-back" href="{{ site.Params.mainSite }}">{{ site.Params.author }}</a>
     <div class="header-brand">
       <a class="header-title{{ if $isHome }} is-active{{ end }}" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <a class="header-link header-news{{ if $isNews }} is-active{{ end }}" href="{{ "news/" | relURL }}">News</a>
       <a class="header-link header-about{{ if $isAbout }} is-active{{ end }}" href="{{ "about/" | relURL }}">About</a>
     </div>
     <div class="header-actions">

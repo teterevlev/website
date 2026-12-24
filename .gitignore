@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Accidental root npm lockfile: there is no root package.json, and Workers Builds
+# then runs `npm ci` in maket/, pcb/ and revlev.ru/ and fails.
+/package-lock.json
+
 # Wrangler / service credentials
 .dev.vars
 **/.dev.vars
@@ -22,3 +26,6 @@ motion/svyazka-motion-premium.md
 # Private reference docs (do not publish)
 Научные тексты для GEO и E-E-A-T руководство.md
 Конспект курса по SEO.md
+
+# Incoming news digest drafts — publish from research/content/news/, do not keep the source file
+/news.md
