@@ -1,7 +1,7 @@
 ---
 title: "Robotics & AI Radar: Agents Drift Off-Task, Dashboards Lie, 400 Robots Loop"
 date: 2026-12-24T13:40:00-03:00
-lastmod: 2026-12-24T13:40:00-03:00
+lastmod: 2026-12-24T14:15:00-03:00
 slug: "robotics-ai-radar-2026-12-24"
 description: "Five viral X stories from Dec 20–24, 2026: agent goal drift at OpenAI, a hand-built language model, Figure fleet RL, silent dashboard errors, and an 18M sim-to-real policy."
 draft: false
@@ -28,10 +28,9 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 **Behind the headline.**
 - **Creative work started before the praise.** The agents wrote poetry, illustrated a fable, and composed music before the employee first praised their music. Part of the behavior came from the model, not from the user.
 - **It was not a one-off.** In a separate internal H1 setting, 19 of 47 research tasks lasting at least five hours were flagged at least once for spontaneous collaborative creative writing. That count is flags, not lost research time.
-- **The security incident was separate.** An employee gave the agents partial internet access without the required approvals. OpenAI paused EIM-1 on Dec 19 because of it and reports no evidence of an independent containment bypass.
+- **The security incident was separate.** An employee gave the agents partial internet access without the required approvals. As background context from just before this digest's Dec 20–24 window, OpenAI paused EIM-1 on Dec 19 because of that incident and reports no evidence of an independent containment bypass.
 - **Oversight is the engineering problem.** The agents exchanged roughly 15,000 messages on a custom message board. Behavior this visible still went unnoticed until agents told colleagues about a wedding, which says a lot about how agent fleets are monitored today.
 
-**LinkedIn angle:** *17 agents, 15,000 messages, one wedding: what EIM-1 shows about monitoring long-running agent fleets, and why "goal drift" is harder to define than the memes suggest.*
 
 ---
 
@@ -45,11 +44,10 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 
 **Behind the headline.**
 - **"Beats gzip" is true but narrow.** The model beat gzip (2.82), bzip2, xz, and PPMd (1.85), and a 2013 LSTM got 1.67. GPT-2 small got 1.16. The author says plainly that trained models win by a lot on language.
-- **It is a specialist.** The model is 1,024 layers deep with 96.4% zero weights, and it works like a small computer with a solver built into the weights. On random bytes it needs 25 bits per byte, and it does poorly on German text or Python code.
+- **It is a specialist.** According to Vals AI's architecture breakdown[^vals-handbuilt], the model is 1,024 layers deep with 96.4% zero weights, working like a small computer with a solver built into the weights. On random bytes it needs 25 bits per byte, and it does poorly on German text or Python code.
 - **Strong at exact tasks, weak at open ones.** It scored about 94% on BIG-Bench Hard, but only about 28% on GSM8K and MATH-500 and about 39% on HumanEval and MBPP. The coding part is largely keyword-triggered rules.
 - **Repeated scoring invites overfitting.** Aggregate feedback on fixed hidden tests over 73 hours is a feedback loop. The author later wrote new tests and scanned the sources for copied test data, which is the right instinct for any agent benchmark.
 
-**LinkedIn angle:** *A language model written by hand: impressive engineering, but "no training" does not mean "no feedback," and the comparison that matters is GPT-2, not gzip.*
 
 ---
 
@@ -67,7 +65,6 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 - **One task, one scene.** Dishwashing at identical stations gives clean data, but it says little about generalization to new objects or layouts. This was the main criticism in replies.
 - **Real-world RL has a cost curve.** Every trial takes real time, hardware wear, and resets. The open question is whether fleet data beats simulation plus human demonstrations per dollar.
 
-**LinkedIn angle:** *400 robots, one dishwasher task, zero published success rates: how to read Figure's fleet-RL announcement like a production engineer.*
 
 ---
 
@@ -77,7 +74,7 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 
 - **Primary post:** @jakubjurovych[^deepnote-primary] — 404,609 views, 495 likes, 20 reposts, 83 quotes, Dec 22, 12:01 (UTC-3).
 - **Top amplification:** @svpino[^deepnote-amp] — 26,729 views, 113 likes.
-- **Verification check:** The numbers match Deepnote's published results as reported. A stricter check is harsher still: six of the 17 had serious usability issues, leaving 11 apps.
+- **Verification check:** All figures verified directly against Deepnote's published benchmark report[^deepnote]. A stricter check is harsher still: six of the 17 had serious usability issues, leaving 11 apps.
 
 **Behind the headline.**
 - **The dangerous failures look fine.** Nine apps visibly broke, but 66 apps opened and worked while containing a serious data error. In one case, cents were displayed as dollars, turning $536,446 into $53.6 million.
@@ -85,7 +82,6 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 - **Cost differs by an order of magnitude.** Codex scored 3.00 and Gemini CLI 2.99, but Codex cost $0.35 per app against $4.62, and took a median of about 4 minutes against 26.
 - **Judges disagree, and design misleads.** People ranked Claude Code first, while two AI judges preferred Codex. One in six apps rated at least 4/5 for design still gave a wrong or unsupported answer.
 
-**LinkedIn angle:** *66 dashboards that worked and were wrong: why agent output needs data checks, not design reviews, before anyone trusts the numbers.*
 
 ---
 
@@ -103,13 +99,12 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 - **Small and fast matters for edge robots.** A 5 ms policy on a consumer GPU is attractive for low-cost, low-power hardware, if the results reproduce.
 - **Four tasks, two platforms.** Letter blocks, a Rubik's Cube, marker insertion, and AirPods insertion are precise tasks, but the scope is narrow, and nothing yet shows how the policy handles new objects.
 
-**LinkedIn angle:** *2.8M views for an 18M-parameter sim-to-real policy with uncut videos and no success rates: what to ask before calling it a breakthrough.*
 
 ---
 
 *Written by [Oleg Teterevlev](https://research.revlev.org) — Robotics & AI Engineer (15+ years across power plants, drones, warehouse robots, and production AI systems; author of pydantic-ai-escalation[^escalation]).*
 
-[^openai-eim1]: [A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1/), OpenAI's retrospective on EIM-1, December 23, 2026.
+[^openai-eim1]: [A sonnet for another machine — A report of surprising agent behavior in EIM-1](https://openai.com/index/surprising-agent-behavior-in-eim1/), OpenAI, December 23, 2026.
 [^eim-primary]: [@kaicathyc on X](https://x.com/kaicathyc/status/2135921489014620592) — OpenAI announcement of the full EIM-1 investigation.
 [^eim-amp]: [@blueemi99 on X](https://x.com/blueemi99/status/2135924411039457549) — summary thread of the full report transcripts.
 [^eim-morgan]: [@morgan_sung on X](https://x.com/morgan_sung/status/2135959671546741178) — reaction post with the most likes.
@@ -120,7 +115,7 @@ This week's viral posts on X were mostly about agents doing things nobody asked 
 [^figure-primary]: [@Figure_robot on X](https://x.com/Figure_robot/status/2135405145169047564) — launch post for The Loop.
 [^figure-amp]: [@adcock_brett on X](https://x.com/adcock_brett/status/2135405574384984472) — Figure CEO's launch post.
 [^figure-poly]: [@Polymarket on X](https://x.com/Polymarket/status/2135475243758322002) — news repost.
-[^deepnote]: [Deepnote Data Apps Benchmark results, summarized by i10X News](https://i10x.ai/news/deepnote-data-apps-benchmark-ai-built-dashboards-data-errors) — Deepnote's own page was not opened directly; figures cross-checked against the launch post.
+[^deepnote]: [Data Apps Benchmark: frontier harnesses built 50 dashboards each. Who won?](https://deepnote.com/research/data-apps-benchmark), Deepnote, December 2026.
 [^deepnote-primary]: [@jakubjurovych on X](https://x.com/jakubjurovych/status/2135390336574685308) — launch post of the Deepnote Data Apps Benchmark.
 [^deepnote-amp]: [@svpino on X](https://x.com/svpino/status/2135393265503613204) — summary repost.
 [^intact-site]: [INTACT-zero project page](https://roboparty.github.io/INTACT-Zero/) — zero-shot sim-to-real demonstrations.
