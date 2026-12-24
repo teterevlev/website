@@ -4,6 +4,7 @@ date: 2026-10-04
 lastmod: 2026-10-06
 draft: false
 image: cover.jpg
+image_alt: "A small robot with a magnifying glass studies a ciphered parchment next to a key and a grid of decoded signs"
 description: "An independent offline check of Carter Church's GPT-6 Astra decipherment of the 1809 Marmont letter: what the cipher is, how the pipeline worked, and what the published package actually proves."
 summary: "In September 2026, GPT-6 Astra read a 217-year-old Napoleonic cipher from one scan. We downloaded the solution package and ran it offline: the key reproduces the literal text byte for byte, and 97% of the letters reach the final reading unchanged."
 ---

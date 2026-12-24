@@ -3,6 +3,7 @@ title: "When cutting power isn't safe: a ROS 2 safety supervisor for ground robo
 date: 2026-09-30
 draft: false
 image: cover.jpg
+image_alt: "A ground robot and a drone with a cut power cable and charging pad"
 description: "A ROS 2 safety supervisor built on heartbeat silence, criticality classes and a graded stop — and why the same design must not cut power on a drone."
 summary: "Most robot safety designs quietly assume that removing power is a safe default. On a ground robot it is. On a drone it's a free fall. This post walks through a ROS 2 safety supervisor that keeps what must stop separate from how to stop it — from heartbeat silence and criticality classes to a hardware fallback that takes over the propulsion signal."
 ---

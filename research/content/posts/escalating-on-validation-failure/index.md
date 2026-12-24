@@ -3,6 +3,7 @@ title: "Cheap model first, stronger model when it matters: escalating on validat
 date: 2026-09-27
 draft: false
 image: cover.jpg
+image_alt: "A small robot hands a document up a staircase to larger robots"
 summary: "Most extraction requests don't need a frontier model: a cheap one gets them right, and validators catch the rest. This article shows how to retry the same model with the error, then escalate to a stronger model that sees what went wrong, using a small Pydantic AI capability, pydantic-ai-escalation. It covers why the framework's built-in fallback doesn't fit, why counting failures correctly is harder than it looks, and two production traps the tests caught."
 ---
 

@@ -4,6 +4,7 @@ date: 2026-11-23
 lastmod: 2026-11-23
 draft: false
 image: cover.jpg
+image_alt: "A simulated Unitree G1 humanoid. Left: it waves with nothing in the way. Right: its three-fingered hand meets an orange ball on a table."
 description: "A wave moves through empty air; a grasp must balance forces on an object the robot knows only roughly. Friction, compliance, touch and an idealised calculation."
 summary: "Why is picking up a ball so much harder for a humanoid robot than waving? A wave is a path through empty air; a grasp is a physical agreement with an object the robot knows only roughly. Holding a 60 g ball takes less than one newton per finger — placement, friction and touch decide whether it works."
 ---
