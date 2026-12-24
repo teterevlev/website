@@ -12,9 +12,9 @@
     {{ block "secondary" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  <script src="{{ "js/theme.js" | relURL }}"></script>
+  <script src="{{ "js/theme.js" | relURL }}?v={{ now.Unix }}"></script>
   {{- if .IsHome }}
-  <script src="{{ "js/caustics.js" | relURL }}" defer></script>
+  <script src="{{ "js/caustics.js" | relURL }}?v={{ now.Unix }}" defer></script>
   {{- end }}
 </body>
 </html>
