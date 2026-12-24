@@ -1693,3 +1693,190 @@ a:hover .ext-icon {
   font-size: var(--fs-sm);
   color: var(--slate);
 }
+
+/* ---- Home landing: custom AI agents ---- */
+.landing-hero .page-title {
+  max-width: 22em;
+}
+
+.landing-terms {
+  margin: var(--sp-sm) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--slate);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--blue-deep);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--blue-ink);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--blue);
+  color: #0f1218;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--blue-deep);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--mist);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--smoke);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.landing h2 {
+  margin: 2.5em 0 0.5em;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.landing > h2:first-child {
+  margin-top: 0;
+}
+
+.landing h2:not(#frequently-asked-questions) + p {
+  color: var(--graphite);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+/* Pains and outcomes: list right after an h2 + lead line becomes a card grid */
+.landing h2 + p + ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-sm);
+  margin: var(--sp-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing h2 + p + ul > li {
+  margin: 0;
+  padding: var(--sp-md);
+  border: 1px solid var(--mist);
+  border-radius: 10px;
+  background: var(--snow);
+  color: var(--graphite);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.landing h2 + p + ul > li strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.landing ol {
+  padding-left: 1.4em;
+}
+
+.landing ol li::marker {
+  font-family: var(--font-display);
+  color: var(--blue);
+}
+
+.landing a:not(.btn) {
+  color: var(--blue-deep);
+}
+
+.landing-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  margin: var(--sp-lg) 0;
+  padding: var(--sp-md) var(--sp-lg);
+  border-radius: 12px;
+  background: var(--blue-pale);
+  border: 1px solid var(--blue-light);
+}
+
+.prose .landing-cta-text {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.landing-proof {
+  margin: var(--sp-md) 0 var(--sp-lg);
+}
+
+.prose .landing-proof p,
+.prose .landing-proof ul {
+  margin: 0;
+}
+
+.prose .landing-proof li + li {
+  margin-top: 0;
+}
+
+.prose .landing-proof a {
+  color: inherit;
+}
+
+.landing .plain-table td:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.landing .plain-table tbody tr:last-child td {
+  background: var(--blue-pale);
+}
+
+@media (max-width: 640px) {
+  .landing h2 + p + ul {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-cta {
+    padding: var(--sp-md);
+  }
+
+  .landing-actions .btn,
+  .landing-cta .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,9 @@
+{{- /*
+  Contact call to action: a short line and a LinkedIn button.
+  {{< cta text="..." button="Message me on LinkedIn" >}}
+*/ -}}
+{{- $a := hugo.Data.author -}}
+<div class="landing-cta">
+  <p class="landing-cta-text">{{ .Get "text" | markdownify }}</p>
+  <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">{{ .Get "button" | default "Discuss your project on LinkedIn" }}</a>
+</div>

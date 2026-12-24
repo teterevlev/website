@@ -1,15 +1,24 @@
 {{ define "main" }}
-<section class="page-intro">
+{{- $a := hugo.Data.author -}}
+<section class="page-intro landing-hero">
   <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
+  {{ with .Params.terms }}<p class="landing-terms">{{ . }}</p>{{ end }}
+  <div class="landing-actions">
+    <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">Discuss your project on LinkedIn</a>
+    <a class="btn btn-secondary" href="#publications">Read the engineering notes</a>
+  </div>
 </section>
 
-{{ partial "author-bento.html" . }}
+<div class="prose landing">
+  {{ .Content }}
+</div>
 {{ end }}
 
 {{ define "secondary" }}
 {{- $news := first 3 (where site.RegularPages "Section" "news") -}}
 <div class="site-main site-main--wide">
-  <section class="publications" aria-labelledby="publications-heading">
+  <section class="publications" id="publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading" class="publications-title">Publications</h2>
     <div class="post-list" aria-label="Posts">
       {{ range where site.RegularPages "Section" "posts" }}

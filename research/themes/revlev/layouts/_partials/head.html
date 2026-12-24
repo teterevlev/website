@@ -6,7 +6,7 @@
 {{- else if not .IsHome -}}
   {{- $title = printf "%s — %s" .Title site.Title -}}
 {{- else -}}
-  {{- $title = printf "%s — %s" site.Title site.Params.author -}}
+  {{- $title = .Params.seo_title | default (printf "%s — %s" site.Title site.Params.author) -}}
 {{- end -}}
 {{- /* Meta description: `description` as written; otherwise a short cut of
      summary / page summary that ends on a sentence (search shows ~160 chars). */ -}}
@@ -176,6 +176,10 @@
 {{- if $isAbout -}}
   {{- $pageLd = merge $pageLd (dict "mainEntity" (dict "@id" $personId)) -}}
 {{- end -}}
+{{- $serviceId := printf "%s#service" ("" | absURL) -}}
+{{- if .IsHome -}}
+  {{- $pageLd = merge $pageLd (dict "about" (dict "@id" $serviceId)) -}}
+{{- end -}}
 {{- if $isArticle -}}
   {{- $pageLd = merge $pageLd (dict
     "headline" .Title
@@ -198,6 +202,29 @@
   {{- end -}}
 {{- end -}}
 {{- $graph := slice $pageLd $person $org -}}
+{{- /* The offer on the home page: a Service provided by the Person. */ -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+    "@type" "Service"
+    "@id" $serviceId
+    "name" "Custom AI agent development"
+    "serviceType" "Custom AI agent development"
+    "description" $desc
+    "url" ("" | absURL)
+    "provider" (dict "@id" $personId)
+    "audience" (dict "@type" "BusinessAudience" "name" "Companies that need AI agents in production")
+    "hasOfferCatalog" (dict
+      "@type" "OfferCatalog"
+      "name" "AI agent services"
+      "itemListElement" (slice
+        (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Custom AI agent and agentic workflow development"))
+        (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "AI agent evaluation and monitoring"))
+        (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Model routing and cost reduction for LLM systems"))
+      )
+    )
+    "availableChannel" (dict "@type" "ServiceChannel" "serviceUrl" $a.links.linkedin "name" "LinkedIn")
+  ) -}}
+{{- end -}}
 {{- $crumbSection := "" -}}
 {{- $crumbSectionURL := "" -}}
 {{- if .IsSection -}}
@@ -224,7 +251,7 @@
 {{- end -}}
 {{- /* FAQPage from the visible "## FAQ" / "## Frequently asked questions"
      section: each "**Question?** Answer" paragraph becomes one Question. */ -}}
-{{- if $isArticle -}}
+{{- if or $isArticle .IsHome -}}
   {{- $faq := partial "faq-items.html" . -}}
   {{- with $faq -}}
     {{- $qs := slice -}}
