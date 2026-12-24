@@ -30,8 +30,12 @@
     {{ with .Params.summary }}
     <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
     {{ else }}
+    {{ with .Description }}
+    <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
+    {{ else }}
     {{ with .Summary }}
     <p class="post-card-summary">{{ . | plainify | truncate 200 }}</p>
+    {{ end }}
     {{ end }}
     {{ end }}
   </div>

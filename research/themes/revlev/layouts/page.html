@@ -14,6 +14,10 @@
     <h1 class="page-title">{{ .Title }}</h1>
     {{ with .Params.summary }}
     <p class="page-lead">{{ . }}</p>
+    {{ else }}
+    {{ with .Description }}
+    <p class="page-lead">{{ . }}</p>
+    {{ end }}
     {{ end }}
   </header>
   <div class="prose">

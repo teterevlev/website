@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="page-intro">
+  <p class="news-kicker">Three issues a week</p>
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}
+  <div class="page-lead prose">{{ . }}</div>
+  {{ end }}
+</section>
+
+<section class="news-list" aria-label="News issues">
+  {{ range .Paginator.Pages }}
+  {{ partial "news-card.html" . }}
+  {{ else }}
+  <p class="empty">The first issue will appear here.</p>
+  {{ end }}
+</section>
+
+{{ with .Paginator }}
+{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="News pages">
+  {{ if .HasPrev }}
+  <a class="pager-link" href="{{ .Prev.URL }}">Newer</a>
+  {{ else }}
+  <span class="pager-link is-disabled">Newer</span>
+  {{ end }}
+  <span class="pager-status">{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ if .HasNext }}
+  <a class="pager-link" href="{{ .Next.URL }}">Older</a>
+  {{ else }}
+  <span class="pager-link is-disabled">Older</span>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}
+{{ end }}

@@ -7,6 +7,7 @@
 {{ end }}
 
 {{ define "secondary" }}
+{{- $news := first 3 (where site.RegularPages "Section" "news") -}}
 <main class="site-main site-main--wide">
   <section class="publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading" class="publications-title">Publications</h2>
@@ -15,6 +16,22 @@
       {{ partial "post-card.html" . }}
       {{ else }}
       <p class="empty">No posts yet.</p>
+      {{ end }}
+    </div>
+  </section>
+</main>
+<main class="site-main site-main--wide">
+  <section class="home-news" aria-labelledby="news-heading">
+    <div class="section-head">
+      <h2 id="news-heading" class="publications-title">News</h2>
+      <a class="section-more" href="{{ "news/" | relURL }}">All issues →</a>
+    </div>
+    <p class="home-news-lead">Fact-checked robotics and AI stories. Three issues a week.</p>
+    <div class="news-list" aria-label="Latest news">
+      {{ range $news }}
+      {{ partial "news-card.html" . }}
+      {{ else }}
+      <p class="empty">The first issue will appear here.</p>
       {{ end }}
     </div>
   </section>
