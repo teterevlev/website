@@ -213,6 +213,25 @@ The `research check` GitHub Action runs `python3 research/scripts/check_news.py`
 
 Optional: `summary` (1–2 sentences for the card; otherwise `description` is used). An FAQ section titled `## FAQ` with paragraphs of the form `**Question?** Answer` becomes FAQPage markup automatically. On a correction, raise `lastmod` and add an `{{</* update */>}}` note; don't change `date`.
 
+## Content guidelines for article and digest agents
+
+Context: research.revlev.org now offers custom AI agent development, starting with a free written review of the client's process (contact: LinkedIn, code word REVIEW). Articles and digests build expertise and search visibility for this niche.
+
+Topics to favor: AI agents in production — reliability, evaluation (evals), failure modes, guardrails and safe stops, model routing and LLM cost, observability. Robotics stays, framed through reliability.
+
+Search phrases to use naturally (never stuffed): "AI agent evaluation", "custom AI agent development", "AI agents in production", "LLM cost", "agent reliability". Use them in titles, H2s or the first paragraph only where they fit the text.
+
+Every piece:
+
+- Opens with a short direct answer or main takeaway (2-4 sentences).
+- Uses question-form H2s where natural.
+- Links to 1-3 related posts on research.revlev.org (e.g. model escalation, ROS 2 safety supervisor parts 1-2) with descriptive anchor text.
+- Primary sources only; mark evidence strength; no internal notes (like "LinkedIn angle") in the public file.
+
+Articles: end with one plain line linking to the home page, e.g. "Building an agent and not sure it will hold up in production? I review processes for free: https://research.revlev.org/". FAQ section welcome.
+
+Digests: for each story, add one sentence on what it means for teams shipping agents. FAQ is optional. Keep the front matter rules in this README (News digests, Contract checked on every PR).
+
 ## Publish
 
 1. Set `draft: false`.
