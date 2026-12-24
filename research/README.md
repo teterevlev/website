@@ -201,6 +201,18 @@ Inline Markdown links are fine here — digests point at primary posts, papers, 
 
 Do **not** commit a scratch `news.md` at the repo root. Put the issue into `content/news/` when it is ready to publish.
 
+### Contract checked on every PR
+
+The `research check` GitHub Action runs `python3 research/scripts/check_news.py`, builds the site with Hugo 0.166.0 and checks that the RSS feeds and sitemap are valid XML. A digest fails the check if:
+
+- `title`, `date`, `lastmod`, `slug`, `description` or `draft` is missing;
+- `date` or `lastmod` has no time and offset (`2026-12-24T07:00:00-03:00`), or `lastmod` is earlier than `date`;
+- `slug` doesn't match the file name;
+- `description` is longer than 160 characters (search snippets show about that much);
+- the file contains control characters, which break the RSS feed.
+
+Optional: `summary` (1–2 sentences for the card; otherwise `description` is used). An FAQ section titled `## FAQ` with paragraphs of the form `**Question?** Answer` becomes FAQPage markup automatically. On a correction, raise `lastmod` and add an `{{</* update */>}}` note; don't change `date`.
+
 ## Publish
 
 1. Set `draft: false`.

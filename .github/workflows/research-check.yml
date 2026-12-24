@@ -1,0 +1,50 @@
+# Builds the research site and checks news front matter on every PR and push
+# that touches research/. Same Hugo version as Cloudflare Pages (DEPLOY.md).
+name: research check
+
+on:
+  pull_request:
+    paths: ["research/**", ".github/workflows/research-check.yml"]
+  push:
+    branches: [main]
+    paths: ["research/**", ".github/workflows/research-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: "0.166.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check news front matter
+        run: python3 research/scripts/check_news.py
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o /tmp/hugo.tgz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf /tmp/hugo.tgz -C /tmp hugo
+          sudo mv /tmp/hugo /usr/local/bin/hugo
+          hugo version
+
+      - name: Build
+        working-directory: research
+        run: hugo --minify -b https://research.revlev.org/ -d /tmp/public
+
+      - name: Check feeds are valid XML
+        run: |
+          python3 - <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          bad = 0
+          for f in ["/tmp/public/index.xml", "/tmp/public/posts/index.xml", "/tmp/public/news/index.xml", "/tmp/public/sitemap.xml"]:
+              try:
+                  ET.parse(f)
+                  print("ok", f)
+              except Exception as e:
+                  print("ERROR", f, e)
+                  bad = 1
+          sys.exit(bad)
+          PY
