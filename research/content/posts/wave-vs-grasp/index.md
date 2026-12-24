@@ -1,7 +1,8 @@
 ---
 title: "Wave a hand — five minutes. Pick up a ball — infinity"
-date: 2026-11-23
-lastmod: 2026-11-23
+# Same day as the PID post: the time only fixes the order (this one first)
+date: 2026-11-23T12:00:00-03:00
+lastmod: 2026-11-23T12:00:00-03:00
 draft: false
 image: cover.jpg
 image_alt: "A simulated Unitree G1 humanoid. Left: it waves with nothing in the way. Right: its three-fingered hand meets an orange ball on a table."

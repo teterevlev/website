@@ -8,7 +8,7 @@
 
 {{ define "secondary" }}
 {{- $news := first 3 (where site.RegularPages "Section" "news") -}}
-<main class="site-main site-main--wide">
+<div class="site-main site-main--wide">
   <section class="publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading" class="publications-title">Publications</h2>
     <div class="post-list" aria-label="Posts">
@@ -19,12 +19,15 @@
       {{ end }}
     </div>
   </section>
-</main>
-<main class="site-main site-main--wide">
+</div>
+<div class="site-main site-main--wide">
   <section class="home-news" aria-labelledby="news-heading">
     <div class="section-head">
       <h2 id="news-heading" class="publications-title">News</h2>
-      <a class="section-more" href="{{ "news/" | relURL }}">All issues →</a>
+      <div class="section-links">
+        <a class="section-more" href="{{ "news/index.xml" | relURL }}" type="application/rss+xml">RSS</a>
+        <a class="section-more" href="{{ "news/" | relURL }}">All issues →</a>
+      </div>
     </div>
     <p class="home-news-lead">Fact-checked robotics and AI stories. Three issues a week.</p>
     <div class="news-list" aria-label="Latest news">
@@ -35,5 +38,5 @@
       {{ end }}
     </div>
   </section>
-</main>
+</div>
 {{ end }}

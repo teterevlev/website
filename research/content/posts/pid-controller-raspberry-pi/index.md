@@ -1,6 +1,6 @@
 ---
 title: "What Is a PID Controller? A Raspberry Pi Fan Example"
-date: 2026-11-23
+date: 2026-11-23T11:00:00-03:00
 draft: false
 image: cover.jpg
 image_alt: "Raspberry Pi Active Cooler: PWM fan on the heatsink, four control wires visible"
