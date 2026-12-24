@@ -1,5 +1,9 @@
 /* Caustics background, ported from revlev.org (js/background.js).
-   Usage: <canvas data-caustics data-strength="1" data-scale="1" data-vignette="1"></canvas>
+   Usage: <canvas data-caustics data-strength="1" data-scale="1" data-vignette="1"
+                  data-res="0.5" data-fps="30"></canvas>
+   data-res: internal resolution per CSS pixel (the soft light is upscaled by the
+   browser); data-fps: frame-rate cap. Low-memory devices and Save-Data get one
+   still frame.
    Colours come from CSS custom properties on the canvas:
      --cx-base, --cx-tint, --cx-accent  (as "r g b", 0-255)
    Static single frame under prefers-reduced-motion; paused when off screen. */
@@ -74,8 +78,14 @@ void main(){
     readColors();
 
     const m = { x: .5, y: .5 }, ms = { x: .5, y: .5 };
+    const res = +(ds.res || 1), maxW = 1280;
+    const frameGap = 1000 / +(ds.fps || 60) - 2;
+    const conn = navigator.connection;
+    const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (conn && conn.saveData);
     const size = () => {
-      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+      const r = cv.getBoundingClientRect();
+      let d = Math.min(devicePixelRatio || 1, 1.5) * res;
+      if (r.width * d > maxW) d = maxW / r.width;
       cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
       gl.viewport(0, 0, cv.width, cv.height);
     };
@@ -84,7 +94,7 @@ void main(){
     const point = (x, y) => { const r = cv.getBoundingClientRect(); m.x = (x - r.left) / r.width; m.y = 1 - (y - r.top) / r.height; };
     addEventListener('pointermove', e => point(e.clientX, e.clientY), { passive: true });
 
-    let t0 = 0, raf = 0, running = false, visible = true;
+    let t0 = 0, raf = 0, running = false, visible = true, last = 0;
     function frame(t, f) {
       ms.x += (m.x - ms.x) * .08; ms.y += (m.y - ms.y) * .08;
       gl.uniform1f(u.t, t); gl.uniform2f(u.res, cv.width, cv.height);
@@ -92,13 +102,15 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
     function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (ts - last < frameGap) return;
+      last = ts;
       if (!t0) t0 = ts;
       const e = (ts - t0) / 1000, f = Math.min(1, e / 1.6);
       frame(e + 8, 1 - (1 - f) ** 3);
-      raf = requestAnimationFrame(loop);
     }
     function sync() {
-      const want = visible && !reduce.matches && !document.hidden;
+      const want = visible && !reduce.matches && !document.hidden && !lowEnd;
       if (want && !running) { running = true; raf = requestAnimationFrame(loop); }
       else if (!want && running) { running = false; cancelAnimationFrame(raf); }
       if (!running) frame(8);

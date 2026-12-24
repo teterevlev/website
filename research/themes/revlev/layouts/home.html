@@ -8,7 +8,7 @@
   {{- with .Resources.GetMatch "cover-dark.jpg" -}}{{- $hd = .Resize "960x webp q80" -}}{{- end -}}
 {{- end -}}
 <div class="landing-top">
-<div class="hero-bg" aria-hidden="true"><canvas class="hero-canvas" data-caustics data-strength="1.1" data-vignette=".15"></canvas></div>
+<div class="hero-bg" aria-hidden="true"><canvas class="hero-canvas" data-caustics data-strength="1.1" data-scale=".76" data-vignette=".15" data-res=".5" data-fps="30"></canvas></div>
 <section class="page-intro landing-hero">
   <h1 class="page-title">{{ .Title }}</h1>
   {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}

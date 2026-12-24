@@ -2906,3 +2906,8 @@ body {
   width: 16px;
   height: 16px;
 }
+
+/* The bottom of the hero is covered by the fade, so the shader skips it */
+.hero-canvas {
+  height: 76%;
+}
