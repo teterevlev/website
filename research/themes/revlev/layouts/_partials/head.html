@@ -131,11 +131,20 @@
 {{- if $personImage -}}
   {{- $person = merge $person (dict "image" $personImage) -}}
 {{- end -}}
+{{- $policyURL := "editorial-policy/" | absURL -}}
+{{- $contactURL := "contact/" | absURL -}}
 {{- $org := dict
   "@type" "Organization"
   "@id" $orgId
   "name" site.Title
   "url" ("" | absURL)
+  "publishingPrinciples" $policyURL
+  "correctionsPolicy" (printf "%s#updates-and-corrections" $policyURL)
+  "contactPoint" (dict
+    "@type" "ContactPoint"
+    "contactType" "editorial"
+    "url" $contactURL
+  )
 -}}
 {{- $logoURL := "" -}}
 {{- if fileExists "static/favicon.png" -}}
@@ -151,7 +160,7 @@
 {{- $isAbout := eq .Layout "about" -}}
 {{- $isArticle := and .IsPage (not $isAbout) (or (eq .Section "posts") (eq .Section "news")) -}}
 {{- $pageLd := dict
-  "@type" (cond $isAbout "ProfilePage" (cond $isArticle "Article" (cond .IsHome "WebSite" "WebPage")))
+  "@type" (cond $isAbout "ProfilePage" (cond $isArticle "Article" (cond .IsHome "WebSite" (.Params.schema_type | default "WebPage"))))
   "name" $title
   "url" .Permalink
   "description" $desc
@@ -182,6 +191,7 @@
       "sameAs" (slice $a.links.linkedin $a.links.github)
     )
     "publisher" (dict "@id" $orgId)
+    "publishingPrinciples" $policyURL
   ) -}}
   {{- if $ogURL -}}
     {{- $pageLd = merge $pageLd (dict "image" $ogURL) -}}

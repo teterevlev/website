@@ -12,6 +12,10 @@
     <span class="footer-sep" aria-hidden="true">·</span>
     <a href="{{ "about/" | relURL }}"{{ if $isAbout }} class="is-active"{{ end }}>About</a>
     <span class="footer-sep" aria-hidden="true">·</span>
+    <a href="{{ "editorial-policy/" | relURL }}"{{ if eq .RelPermalink ("editorial-policy/" | relURL) }} class="is-active"{{ end }}>Editorial policy</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a href="{{ "contact/" | relURL }}"{{ if eq .RelPermalink ("contact/" | relURL) }} class="is-active"{{ end }}>Contact</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
     <a href="{{ "index.xml" | relURL }}" type="application/rss+xml">RSS</a>
     <span class="footer-sep" aria-hidden="true">·</span>
     <a href="{{ "sitemap.xml" | relURL }}">Sitemap</a>

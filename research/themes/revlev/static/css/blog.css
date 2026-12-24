@@ -1687,3 +1687,9 @@ a:hover .ext-icon {
 .news-kicker a {
   color: inherit;
 }
+
+.about-policy {
+  margin: var(--sp-md) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--slate);
+}
