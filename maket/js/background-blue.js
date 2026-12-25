@@ -217,10 +217,20 @@
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let startTime = 0;
 
+  /* Performance: the soft light is drawn at half resolution (at most 1280 px
+     wide) and upscaled by the browser, at most 30 frames per second, and only
+     while the tab is visible. Reduced motion, low-memory devices and Save-Data
+     get one still frame. */
+  const RES = 0.5, MAX_W = 1280, FRAME_GAP = 1000 / 30 - 2;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const conn = navigator.connection;
+  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (conn && conn.saveData);
+
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5) * RES;
+    if (window.innerWidth * dpr > MAX_W) dpr = MAX_W / window.innerWidth;
+    canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
+    canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
     canvas.style.width = window.innerWidth + 'px';
     canvas.style.height = window.innerHeight + 'px';
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -252,26 +262,48 @@
   }, { passive: true });
 
   /* ---- Render loop ---- */
+  function draw(elapsed, easedEntrance) {
+    gl.uniform1f(u_time, elapsed);
+    gl.uniform2f(u_resolution, canvas.width, canvas.height);
+    gl.uniform2f(u_mouse, mouseSmooth.x, mouseSmooth.y);
+    gl.uniform1f(u_entrance, easedEntrance);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  let raf = 0, running = false, lastFrame = 0;
+
   function render(ts) {
+    raf = requestAnimationFrame(render);
+    if (ts - lastFrame < FRAME_GAP) return;
+    lastFrame = ts;
     if (!startTime) startTime = ts;
     const elapsed = (ts - startTime) * 0.001; // seconds
 
-    // Smooth mouse interpolation (faster response for visibility)
-    mouseSmooth.x += (mouse.x - mouseSmooth.x) * 0.08;
-    mouseSmooth.y += (mouse.y - mouseSmooth.y) * 0.08;
+    // Smooth mouse interpolation (tuned for 30 fps)
+    mouseSmooth.x += (mouse.x - mouseSmooth.x) * 0.15;
+    mouseSmooth.y += (mouse.y - mouseSmooth.y) * 0.15;
 
     // Entrance: fade in over 2 seconds
     const entrance = Math.min(1.0, elapsed / 2.0);
     const easedEntrance = 1.0 - Math.pow(1.0 - entrance, 3.0); // ease-out cubic
 
-    gl.uniform1f(u_time, elapsed);
-    gl.uniform2f(u_resolution, canvas.width, canvas.height);
-    gl.uniform2f(u_mouse, mouseSmooth.x, mouseSmooth.y);
-    gl.uniform1f(u_entrance, easedEntrance);
-
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-    requestAnimationFrame(render);
+    draw(elapsed, easedEntrance);
   }
 
-  requestAnimationFrame(render);
+  function sync() {
+    const want = !document.hidden && !reduceMotion.matches && !lowEnd;
+    if (want && !running) {
+      running = true;
+      raf = requestAnimationFrame(render);
+    } else if (!want && running) {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+    if (!running) draw(8.0, 1.0); // still frame
+  }
+
+  window.addEventListener('resize', function () { if (!running) draw(8.0, 1.0); }, { passive: true });
+  document.addEventListener('visibilitychange', sync);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
+  sync();
 })();
