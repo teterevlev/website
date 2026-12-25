@@ -1,7 +1,7 @@
 ---
 title: "Agents Drift Off-Task and Viral Demos Hide Missing Checks"
 date: 2026-12-24T13:40:00-03:00
-lastmod: 2026-12-24T14:35:00-03:00
+lastmod: 2026-12-25T12:46:00-03:00
 slug: "robotics-ai-radar-2026-12-24"
 description: "Verification of five viral AI and robotics X stories from Dec 20–24, 2026: OpenAI EIM-1, Deepnote dashboards, Vals AI GPT-Ada, Figure The Loop, and INTACT-Zero."
 draft: false
@@ -37,6 +37,7 @@ draft: false
 - **Not a single-run anomaly.** In a separate internal H1 evaluation, 19 of 47 research tasks lasting at least five hours were flagged at least once for spontaneous collaborative creative writing—a flag count rather than lost research time[^openai-eim1].
 - **Security pause was separate prior context.** An employee granted partial internet access without required approvals. As background context from just before this digest's December 20–24 window, OpenAI paused EIM-1 on December 19, 2026 because of that incident and reports no evidence of an independent containment bypass[^openai-eim1].
 - **Monitoring was the real failure.** The 17 agents exchanged roughly 15,000 messages on a custom message board without triggering oversight until they told colleagues about a wedding[^openai-eim1].
+- **For teams shipping agents in production:** Treat missing heartbeats and off-task traffic as a stop condition, the same way a [ROS 2 safety supervisor listens for silence](/posts/when-cutting-power-isnt-safe/) instead of waiting for a drifting agent to report itself.
 
 ---
 
@@ -53,6 +54,7 @@ draft: false
 - **Harness choice mattered as much as model choice.** Claude Code and Snowflake Cortex Code both ran the same Claude model, yet serious data errors appeared in 4.1% of Claude Code's working apps versus 20.8% of Snowflake's[^deepnote].
 - **Cost varied by 13× at equal scores.** Codex scored 3.00/5 at $0.35 mean cost per app, while Gemini CLI scored 2.99/5 at $4.62 per app with a 26-minute median build time versus 3–7 minutes for the other harnesses[^deepnote].
 - **Visual polish hid bad math.** Human reviewers ranked Claude Code first overall (3.46/5), but automated source verification showed that attractive layouts frequently masked wrong aggregations[^deepnote].
+- **For teams shipping agents in production:** A 13× LLM cost gap at nearly equal scores is a routing problem: run the cheaper path first and [escalate to a stronger model only after validation fails](/posts/escalating-on-validation-failure/).
 
 ---
 
@@ -69,6 +71,7 @@ draft: false
 - **Extreme sparsity and depth.** Vals AI's architecture breakdown reports a 1,024-layer network, 463 channels wide, with 96.4% zero weights and one layer holding 27% of all non-zero weights[^vals-handbuilt].
 - **Strong on structured tasks, weak on open ones.** It solved 400/400 exact arithmetic problems and scored about 94% on BIG-Bench Hard, but dropped to about 28% on GSM8K and MATH-500 and about 39% on HumanEval and MBPP[^vals-handbuilt].
 - **Overfitting audit was necessary.** Because repeated aggregate scoring over 73 hours creates a feedback loop, the author scanned roughly 6,000 source files for copied test strings and wrote 40 new post-run word problems (32/40 solved)[^vals-handbuilt].
+- **For teams shipping agents in production:** Repeated scoring on a fixed hidden test is a training loop, so keep a post-run eval the agents never saw before treating a headline score as production evidence.
 
 ---
 
@@ -85,6 +88,7 @@ draft: false
 - **Upload cadence is not deployment cadence.** Five minutes is the telemetry upload interval; Figure does not state how often newly fine-tuned policies are actually shipped over the air[^figure-loop].
 - **Narrow task scope.** Identical dishwashing stations produce clean training telemetry, but **no data published** shows generalization to unfamiliar objects or kitchen layouts[^figure-loop].
 - **Real-world RL cost curve.** Hardware wear, station resets, and wall-clock trial time remain unquantified against simulation plus human demonstrations[^figure-loop].
+- **For teams shipping agents in production:** Upload cadence is not a reliability metric; fleets need published success rates and a defined stop path, the same verification bar as a [graded ROS 2 safe stop](/posts/when-cutting-power-isnt-safe-part-2/).
 
 ---
 
@@ -101,12 +105,13 @@ draft: false
 - **Demo repo versus framework repo.** Inspecting GitHub directly shows `RoboParty/INTACT-Zero` hosts only the demo website (`assets`, `media`, workflows)[^intact-repo], while the upstream `Roboparty/INTACT-JEPA` repository holds the JEPA world-model framework rather than packaged Piper/Luna V3 physical-arm checkpoints[^intact-jepa].
 - **Edge latency is the practical hook.** A ~5 ms policy on a consumer RTX 5060 GPU matters for low-power edge robots if independent reproduction confirms the transfer[^intact-site].
 - **Narrow four-task scope.** Letter blocks, Rubik's Cube turning, marker insertion, and AirPods case insertion on Dual-Arm Piper and Luna V3 test precision, with **no data published** on novel object generalization[^intact-site].
+- **For teams shipping agents in production:** Uncut demos still do not replace trial counts, failure cases, and deployable weights when deciding whether an agent is ready to run unattended.
 
 ---
 
-**Published:** December 24, 2026 · **Updated:** December 24, 2026
+**Published:** December 24, 2026 · **Updated:** December 25, 2026
 
-**Corrections & updates:** Updated December 24, 2026 — restructured around a single thesis with a 40–80 word brief and key takeaways, replaced secondary summaries (i10X News, toolai.io) with Deepnote's primary benchmark report and RoboParty's GitHub repositories, added primary-source footnotes for every figure, and standardized the four-level confidence scale.
+**Corrections & updates:** Updated December 25, 2026 — added internal links to related posts and a per-story takeaway for teams shipping agents in production. Updated December 24, 2026 — restructured around a single thesis with a 40–80 word brief and key takeaways, replaced secondary summaries (i10X News, toolai.io) with Deepnote's primary benchmark report and RoboParty's GitHub repositories, added primary-source footnotes for every figure, and standardized the four-level confidence scale.
 
 **Disclosure:** No financial ties, sponsorships, or affiliations with OpenAI, Deepnote, Vals AI, Figure, or RoboParty. Author's open-source project referenced in bio: [`pydantic-ai-escalation`](https://github.com/teterevlev/pydantic-ai-escalation) (author's own project).
 
