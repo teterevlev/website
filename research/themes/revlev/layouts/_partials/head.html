@@ -291,3 +291,7 @@
 {{- end -}}
 {{- end -}}
 <link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | absURL }}">
+{{- /* Rampify visit counter: no cookies, random visit id in sessionStorage */ -}}
+{{- if hugo.IsProduction }}
+<script defer src="https://www.rampify.dev/tracker.js" data-site-id="d3d277d6-0378-42cf-a62d-677e792c1fa3"></script>
+{{- end }}
