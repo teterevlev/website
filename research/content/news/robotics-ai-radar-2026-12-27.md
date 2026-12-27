@@ -1,7 +1,7 @@
 ---
 title: "Robotics & AI Radar: Silent Agent Edits, Swarm Oversight Gaps, and Cheaper Routing"
-date: 2026-12-27T07:15:00-03:00
-lastmod: 2026-12-27T07:15:00-03:00
+date: 2026-12-27T07:00:00-03:00
+lastmod: 2026-12-27T07:00:00-03:00
 slug: "robotics-ai-radar-2026-12-27"
 description: "Primary-source check of five Dec 24–27 AI and robotics X stories: silent Claude Opus edits, METR's Anthropic audit, Gemini Helium, Ling-3.3-flash, and Versal."
 draft: false
