@@ -294,4 +294,21 @@
 {{- /* Rampify visit counter: no cookies, random visit id in sessionStorage */ -}}
 {{- if hugo.IsProduction }}
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="d3d277d6-0378-42cf-a62d-677e792c1fa3"></script>
+{{- /* A click on a link to the author's LinkedIn counts as a contact conversion.
+       Buttons set their own label with data-rampify-label; other links count as contact_linkedin. */}}
+<script>
+(function () {
+  function track(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href*="linkedin.com/in/teterevlev"]');
+    if (!a) return;
+    var r = window.rampify;
+    if (r && typeof r.trackConversion === "function") {
+      r.trackConversion({ label: a.getAttribute("data-rampify-label") || "contact_linkedin" });
+    }
+  }
+  document.addEventListener("click", track, true);
+  document.addEventListener("auxclick", track, true);
+})();
+</script>
 {{- end }}

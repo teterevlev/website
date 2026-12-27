@@ -5,5 +5,5 @@
 {{- $a := hugo.Data.author -}}
 <div class="landing-cta">
   <p class="landing-cta-text">{{ .Get "text" | markdownify }}</p>
-  <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer">{{ .Get "button" | default "Discuss your project on LinkedIn" }}</a>
+  <a class="btn btn-primary" href="{{ $a.links.linkedin }}" target="_blank" rel="noopener noreferrer" data-rampify-label="contact_linkedin_review">{{ .Get "button" | default "Discuss your project on LinkedIn" }}</a>
 </div>
