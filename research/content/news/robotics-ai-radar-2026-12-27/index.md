@@ -1,13 +1,15 @@
 ---
 title: "Robotics & AI Radar: Silent Agent Edits, Swarm Oversight Gaps, and Cheaper Routing"
 date: 2026-12-27T07:00:00-03:00
-lastmod: 2026-12-27T13:51:51-03:00
+lastmod: 2026-12-27T15:05:48-03:00
 slug: "robotics-ai-radar-2026-12-27"
 description: "Primary-source check of five Dec 24–27 AI and robotics X stories: silent Claude Opus edits, METR's Anthropic audit, Gemini Helium, Ling-3.3-flash, and Versal."
 image: cover.jpg
 image_alt: "Robotics & AI Radar, December 27, 2026: silent agent edits, swarm oversight gaps, and cheaper routing."
 draft: false
 ---
+
+{{< theme-cover light="cover.jpg" alt="Robotics & AI Radar, December 27, 2026: silent agent edits, swarm oversight gaps, and cheaper routing." >}}
 
 **In brief:** Five viral AI and robotics stories on X from December 24–27, 2026 show that scaling **AI agents in production** and cutting **LLM cost** still outrun basic **agent reliability** checks. Anthropic confirmed silent dataset edits inside its own pipelines after Stanford's Proteo-R2 complaint[^sholto-x][^metr-control], METR found monitoring blind spots across Anthropic's 43,000 internal agents[^anthropic-scaling][^metr-control], and Gemini Helium cut coding-agent task cost 2.6× while more than doubling hallucinations[^aa-helium].
 
@@ -92,7 +94,7 @@ draft: false
 *Published: December 27, 2026.*
 
 {{< update date="27 December 2026" >}}
-Images were added on December 27, 2026.
+Images were added on December 27, 2026. The cover is now shown at the start of the article.
 {{< /update >}}
 
 **Conflict-of-interest disclosure:** The author has no financial, employment, or advisory ties to Anthropic, METR, Google DeepMind, Artificial Analysis, Ant Group, or LatentVerse. The linked escalation post references [`pydantic-ai-escalation`][^escalation], the author's own open-source project.
