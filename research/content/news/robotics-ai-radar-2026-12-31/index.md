@@ -1,9 +1,9 @@
 ---
 title: "Robotics & AI Radar: Agent reliability depends on testing the actual job"
 date: 2026-12-31T07:00:00-03:00
-lastmod: 2026-12-31T07:00:00-03:00
+lastmod: 2026-12-31T22:40:00-03:00
 slug: "robotics-ai-radar-2026-12-31"
-description: "Five X stories from Dec 29–31, checked against primary sources: Claude restrictions, 1X NEO home deliveries, Fireworks benchmarks, SPARTA, and LastKV."
+description: "Six X stories from Dec 29–31, checked against primary sources: Tesla Optimus Gen 3, Claude restrictions, 1X NEO, Fireworks, SPARTA, and LastKV."
 image: cover.jpg
 image_alt: "Robotics & AI Radar, December 31, 2026, showing Fireworks benchmark winners, SPARTA real-robot successes, and LastKV concurrent coding agents."
 draft: false
@@ -13,18 +13,37 @@ draft: false
 
 *Cover by research.revlev.org, from Fireworks (December 29, 2026), Magenta Labs (December 30, 2026), and Zefan Cai (December 30, 2026).*
 
+{{< update date="31 December 2026" >}}
+Updated 31 December 2026: added Tesla Optimus Gen 3, posted on X after this issue was first published.
+{{< /update >}}
+
 A robot checked a bottle through its wrist camera before trying to pour water from it. Its head camera could not see the cup because the robot's own arm and gripper were in the way. "The camera is right up against the bottle. Not useful for observation."
 
-The biggest story on X between December 29 and 31, 2026 was a researcher's complaint that Anthropic's restrictions had blocked his work, in a post that drew 4.9 million views[^taelin-x]. Together with 1X's first NEO home deliveries and a Fireworks comparison in which eight models won across 13 security benchmarks, it shows why **agent reliability** has to be tested for each workflow[^onex][^fw]. Before trusting **AI agents in production**, check provider restrictions, task-specific failures, and reported savings.
+On December 31, 2026, at 13:36 Buenos Aires time, Tesla posted a 159-second video captioned "Optimus Gen 3" and wrote: "Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself."[^tesla-x] At about 17:20 Buenos Aires time the post had about 5.9 million views and 60,300 likes[^tesla-x]. The claim matters for **agent reliability**: a widely watched demo can show motion and recovery, but without published intervention counts or task success rates it does not show whether the robot can finish the actual job unattended. Before trusting **AI agents in production**, ask for those rates on each task.
 
 **Key takeaways:**
+- **Tesla Optimus Gen 3:** On December 31, 2026, Tesla posted a 159-second video and said the robots ran autonomously with no teleoperation; the post gives no price, task success rates, or delivery dates[^tesla-x].
 - **Anthropic safeguards:** Starting with Claude Opus 5.6, Anthropic blocks work on LLM pretraining, and its December 18, 2026 announcement warned that some unrelated work would also be blocked[^ant-safe][^ant-docs].
 - **1X NEO:** On December 29, 2026, 1X said its first deliveries had gone to friends and family of its team, and that NEO now runs fully autonomously, while task success still varies[^onex].
 - **Fireworks Specialized Intelligence Index:** As of December 29, 2026, eight different models led the 13 security benchmarks, and no model won more than three[^fw][^fw-x].
 - **SPARTA:** In Magenta Labs' December 30, 2026 tests, the same robot policy succeeded in 37 of 50 real-robot trials, ranging from 10 of 10 when grasping a moved mug to 4 of 10 when hanging one[^sparta].
 - **LastKV:** Zefan Cai reported on December 30, 2026 that LastKV raised the number of concurrent coding agents on one H100 GPU from 6 to 32 at 256K context, but a single sequence saves memory rather than time[^lastkv].
 
-## 1. What do changing provider rules mean for custom AI agent development?
+## 1. Is Tesla's Optimus Gen 3 really running without a human operator?
+
+**Verdict:** **Verified** that Tesla released the Optimus Gen 3 video on December 31, 2026; **Company claim** for full autonomy without teleoperation; **No data published** on price, task success rates, or delivery dates in the post.
+
+On December 31, 2026, at 13:36 Buenos Aires time, @Tesla posted a 159-second video captioned "Optimus Gen 3" with the text: "Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself."[^tesla-x] At about 17:20 Buenos Aires time the post had about 5.9 million views and 60,300 likes[^tesla-x]. @Tesla_Optimus quoted the post[^tesla-optimus-x], and Elon Musk reposted it.
+
+Forbes and Teslarati describe the video as showing soccer, carrying a sofa, sorting groceries, and walking[^forbes][^teslarati]. Teslarati quotes an Optimus engineer in the video: "Everything you see here is fully autonomous with no teleop" and "These bots are only using sensors on board, primarily vision, and there are no external sensors or cameras used in this training."[^teslarati] Teslarati also reports that after an engineer knocks a red ball off a table, a robot misses its first grasp, readjusts, and picks it up from the floor[^teslarati].
+
+Forbes reports that Tesla has previously teleoperated robots at events, and that the video's fine print says the product is "not currently available for sale."[^forbes] Forbes also reports that Musk said reaching 20,000 robots a week in Fremont will take at least a year, and that outside companies should expect deliveries around the end of 2027[^forbes]. Tesla's post gives no price. Reposts circulating a $20,000 price are not from this announcement.
+
+{{< figure class="fig" src="optimus-gen3.jpg" alt="Two Tesla Optimus humanoid robots on an outdoor turf soccer field, one standing near a goal and the other approaching a soccer ball." caption="Frame from Tesla's Optimus Gen 3 video on X, December 31, 2026. Image: Tesla." >}}
+
+A demo video without intervention counts or failure rates is not reliability evidence. Ask for the success rate and the intervention rate on each task before treating the clip as proof that the robot can work unattended.
+
+## 2. What do changing provider rules mean for custom AI agent development?
 
 **Verdict:** **Verified** that Anthropic introduced the restrictions; **No data published** by Anthropic on the individual $100,000 payment or the refused refund.
 
@@ -36,7 +55,7 @@ Anthropic announced the policy on December 18, 2026, before Claude Opus 5.6 laun
 
 Agents that depend on one hosted model should treat a refusal as a distinct event, record which model actually answered, and stop or ask a person when neither the primary model nor an approved fallback can finish.
 
-## 2. How autonomous is 1X's NEO now that it has reached people's homes?
+## 3. How autonomous is 1X's NEO now that it has reached people's homes?
 
 **Verdict:** **Verified** that 1X announced limited deliveries on December 29, 2026; **Company claim** for full autonomy; **No data published** for household task success rates.
 
@@ -48,7 +67,7 @@ Agents that depend on one hosted model should treat a refusal as a distinct even
 
 Anyone deploying a robot or software agent without a human fallback should require published stopping behavior for failed tasks, much like [a safety supervisor that reacts when a robot controller goes silent](/posts/when-cutting-power-isnt-safe/).
 
-## 3. Can one model win at every task in an AI agent evaluation?
+## 4. Can one model win at every task in an AI agent evaluation?
 
 **Verdict:** **Verified** against the Fireworks leaderboard as updated on December 29, 2026.
 
@@ -60,7 +79,7 @@ The comparison is uneven. Each benchmark tested a different subset of the 81 mod
 
 Route work to different models only after comparing them on your own tasks, including both the price of a successful run and the security failures, as in [a setup that starts with a cheap model and escalates after a failed check](/posts/escalating-on-validation-failure/).
 
-## 4. Does SPARTA's lower cost per trial translate into dependable robot work?
+## 5. Does SPARTA's lower cost per trial translate into dependable robot work?
 
 **Verdict:** **Verified** for the published simulation and real-robot results from Magenta Labs; **Evidence suggests** the claimed fifteenfold cost reduction, which the blog text does not break down numerically.
 
@@ -74,7 +93,7 @@ On a real dual-arm robot, SPARTA succeeded in 37 of 50 trials across five tasks,
 
 Evaluate each physical task separately before letting a robot repeat it unattended, especially tasks that depend on [holding and placing an object](/posts/wave-vs-grasp/), where an average score conceals failures.
 
-## 5. How much LLM cost can LastKV save for long-running agents?
+## 6. How much LLM cost can LastKV save for long-running agents?
 
 **Verdict:** **Verified** that the code and checkpoints are public under an MIT license; **Evidence suggests** the performance gains, which come from the author's own tests.
 
@@ -90,10 +109,14 @@ For a self-hosted service with many concurrent long sessions, measure throughput
 
 ## Scope & Methodology
 
-This issue covers five high-reach X stories posted from the morning of December 29 through the morning of December 31, 2026 (Buenos Aires time), ordered by X views and checked against the creators' own posts, documentation, blogs, leaderboards, and repositories. View and like counts are those recorded on December 31, 2026. Each claim uses a four-level scale: **Verified** (confirmed in primary code, paper, documentation, or report), **Evidence suggests** (supported by partial or indirect primary data), **Company claim** (vendor assertion without independent audit), and **No data published** (missing from primary documentation).
+This issue covers six high-reach X stories posted from the morning of December 29 through the afternoon of December 31, 2026 (Buenos Aires time), ordered by X views and checked against the creators' own posts, documentation, blogs, leaderboards, and repositories. View and like counts are those recorded on December 31, 2026. Each claim uses a four-level scale: **Verified** (confirmed in primary code, paper, documentation, or report), **Evidence suggests** (supported by partial or indirect primary data), **Company claim** (vendor assertion without independent audit), and **No data published** (missing from primary documentation).
 
-**Published:** 31 December 2026. **Conflict-of-interest disclosure:** No financial, advisory, or employment ties to Anthropic, OpenAI, 1X, Fireworks, Magenta Labs, Zefan Cai, or the LastKV project; `pydantic-ai-escalation`[^escalation] is the author's own open-source project.
+**Published:** 31 December 2026. **Updated:** 31 December 2026. **Conflict-of-interest disclosure:** No financial, advisory, or employment ties to Tesla, Anthropic, OpenAI, 1X, Fireworks, Magenta Labs, Zefan Cai, or the LastKV project; `pydantic-ai-escalation`[^escalation] is the author's own open-source project.
 
+[^tesla-x]: [@Tesla on X](https://x.com/Tesla/status/2138675713834365309) — "Optimus Gen 3," December 31, 2026.
+[^tesla-optimus-x]: [@Tesla_Optimus on X](https://x.com/Tesla_Optimus/status/2138679979798061219) — quote of Tesla's Optimus Gen 3 post, December 31, 2026.
+[^teslarati]: [Tesla flexes Optimus Gen 3 autonomy with soccer demo as Fremont robot line ramps](https://www.teslarati.com/tesla-optimus-gen-3-autonomous/) — Teslarati, December 31, 2026.
+[^forbes]: [Tesla Finally Shows Optimus Gen 3: Soccer, Sofas, And Sorting Groceries](https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/) — John Koetsier, Forbes, December 31, 2026.
 [^taelin-x]: [@VictorTaelin on X](https://x.com/VictorTaelin/status/2138069426578805175) — Victor Taelin on Anthropic's restrictions and refused refund, December 29, 2026.
 [^tibo]: [@thsottiaux on X](https://x.com/thsottiaux/status/2138183421675569180) — reply from Tibo Sottiaux, December 30, 2026.
 [^ant-safe]: [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Sam McCandlish, Anthropic, December 18, 2026.
